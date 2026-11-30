@@ -3,11 +3,8 @@ import { describe, expect, it } from "vitest";
 import { projects } from "./projects";
 
 describe("projects", () => {
-  it("contains the dogfood repos and stable slugs", () => {
-    expect(projects.map((project) => project.slug)).toEqual([
-      "webpresso",
-      "ingest-lens",
-      "edge-matte",
-    ]);
+  it("links only Webpresso", () => {
+    expect(projects.map((project) => project.slug)).toEqual(["webpresso"]);
+    expect(projects[0]?.url).toBe("https://webpresso.ai");
   });
 });
