@@ -22,6 +22,9 @@ allowBuilds:
 
 cleanupUnusedCatalogs: true
 
+minimumReleaseAgeExclude:
+  - "@webpresso/forms"
+
 # Stryker core bare-imports `typescript` (undeclared) for its sandbox tsconfig
 # preprocessor; under this repo's TypeScript 7 that import lacks
 # ts.parseConfigFileTextToJson and every mutation run dies at startup. Inject the
