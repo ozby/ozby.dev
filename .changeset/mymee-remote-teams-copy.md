@@ -2,4 +2,4 @@
 "ozby-dev": patch
 ---
 
-Clarify Mymee experience copy to specify multinational and remote engineering teams.
+Clarify Mymee (multinational and remote teams) and SevenSenders (freight forwarders and last-mile carriers) experience copy.

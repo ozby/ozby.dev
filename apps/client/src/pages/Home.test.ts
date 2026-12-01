@@ -55,6 +55,7 @@ describe("Home", () => {
     }
 
     expect(html).toContain("multinational and remote engineering teams");
+    expect(html).toContain("freight forwarders and last-mile carriers");
 
     expect(html).toContain("https://linkedin.com/in/ozberk-ercin/");
     expect(html).not.toContain("$ ls");
