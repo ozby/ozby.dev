@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "highlight.js/styles/github-dark.css";
@@ -17,7 +17,7 @@ function NotFound() {
     <div className="not-found">
       <h1>Page not found</h1>
       <p>
-        The page you&apos;re looking for doesn&apos;t exist. <a href="/">Go home</a>
+        The page you requested does not exist. <Link to="/">Return home</Link>
       </p>
     </div>
   );

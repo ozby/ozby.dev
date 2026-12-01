@@ -212,6 +212,7 @@ main {
   font-weight: var(--display-weight);
   font-size: 16px;
   letter-spacing: 0.02em;
+  text-transform: var(--display-transform);
   text-decoration: none;
   color: var(--text);
   transition: opacity 0.15s;
@@ -223,10 +224,6 @@ main {
 
 .nav-logo-tld {
   color: var(--accent);
-}
-
-.nav-logo-host {
-  color: var(--text-subtle);
 }
 
 .nav-links {
@@ -283,13 +280,11 @@ main {
   color: var(--accent);
 }
 
-.cursor-block {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.8em;
-  background: var(--accent);
-  margin-left: 0.15em;
-  vertical-align: -0.06em;
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 20px 0 0;
 }
 
 .hero-foot {
@@ -297,24 +292,15 @@ main {
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  margin-top: 40px;
+  margin-top: 28px;
 }
 
 .hero-sub {
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--text-2);
-  max-width: 540px;
+  max-width: 620px;
   margin: 0;
-}
-
-.hero-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  letter-spacing: var(--label-tracking);
-  text-transform: var(--label-transform);
-  white-space: nowrap;
 }
 
 /* ─── Stats ───────────────────────────────────────────── */
@@ -409,7 +395,7 @@ main {
 .career-year {
   font-family: var(--font-mono);
   font-size: 12px;
-  width: 52px;
+  width: 88px;
   flex-shrink: 0;
   color: var(--text-subtle);
 }
@@ -422,7 +408,7 @@ main {
   font-size: 15px;
   font-weight: var(--row-weight);
   text-transform: var(--row-transform);
-  width: 340px;
+  width: 320px;
   flex-shrink: 0;
   color: var(--text);
 }
@@ -439,27 +425,71 @@ main {
 
 .career-note {
   font-size: 14px;
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
-/* ─── Project grid (home) ─────────────────────────────── */
+/* ─── Focus, work, and availability (home) ────────────── */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
-.project-card {
+.focus-card,
+.project-card,
+.work-card {
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
   padding: 26px;
+}
+
+.project-card,
+.work-card {
   text-decoration: none;
   display: block;
   transition: border-color 0.15s;
 }
 
-.project-card:hover {
+.project-card:hover,
+.work-card:hover {
   border-color: var(--card-hover);
+}
+
+.focus-title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.work-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.work-card-head .project-name {
+  margin: 0;
+}
+
+.work-domain {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.work-domain .arrow {
+  color: var(--accent);
+}
+
+.work-card .project-desc {
+  max-width: 720px;
+  margin-bottom: 16px;
 }
 
 .project-name {
@@ -479,6 +509,20 @@ main {
   line-height: 1.6;
   color: var(--text-muted);
   margin: 0;
+}
+
+.availability-note {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-2);
+  max-width: 680px;
+  margin: 0;
+}
+
+.availability-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ─── Section header (compact, for list pages) ──────── */
@@ -1014,73 +1058,6 @@ main {
     align-items: flex-start;
     gap: 3px;
   }
-}
-
-/* ─── Contact ─────────────────────────────────────────── */
-.contact-page {
-  max-width: 720px;
-}
-
-.contact-intro {
-  color: var(--text-muted);
-  margin-bottom: 2rem;
-}
-
-.contact-form {
-  display: grid;
-  gap: 1rem;
-}
-
-.contact-form label {
-  display: grid;
-  gap: 0.45rem;
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--bg-raised);
-  color: var(--text);
-  font: inherit;
-}
-
-.contact-form textarea {
-  min-height: 10rem;
-  resize: vertical;
-}
-
-.contact-status {
-  margin: 0;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  font-weight: 600;
-}
-
-.contact-status--success {
-  color: var(--accent);
-}
-
-.contact-status--error {
-  color: #f9735b;
-}
-
-.contact-submit {
-  justify-self: start;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--text);
-  color: var(--bg);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
 }
 
 /* ─── Lightbox ────────────────────────────────────────── */
