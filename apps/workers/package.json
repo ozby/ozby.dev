@@ -16,11 +16,11 @@
     "@webpresso/runtime": "catalog:"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.16.10",
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
     "@types/node": "catalog:",
     "@webpresso/app-config": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "^4.100.0"
+    "wrangler": "^4.170.0"
   }
 }
