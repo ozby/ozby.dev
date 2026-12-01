@@ -12,7 +12,7 @@
     "lint": "wp lint"
   },
   "dependencies": {
-    "@ozby/cloudflare": "catalog:"
+    "@webpresso/forms": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.16.10",
