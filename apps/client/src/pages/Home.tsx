@@ -30,7 +30,7 @@ const experience = [
   {
     year: "2022–2023",
     role: "Mymee",
-    note: "Merged two remote engineering teams and their post-acquisition mobile products into one unified iOS and Android product while staying hands-on in the codebase.",
+    note: "Merged two post-acquisition mobile products and their multinational and remote engineering teams into one unified iOS and Android product while staying hands-on in the codebase.",
   },
   {
     year: "2018–2022",
