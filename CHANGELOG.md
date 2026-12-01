@@ -1,5 +1,11 @@
 # ozby-dev
 
+## 0.1.6
+
+### Patch Changes
+
+- 7395164: Simplify site copy, remove contact and pet projects, and link webpresso.ai.
+
 ## 0.1.5
 
 ### Patch Changes
