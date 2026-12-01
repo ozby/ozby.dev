@@ -55,14 +55,6 @@ wp run build     # production build
 wp run dev       # builds client dist, then serves the local preview at localhost:8787
 ```
 
-## GitHub Packages
-
-This repo consumes `@ozby/cloudflare` from GitHub Packages. GitHub Actions uses `NODE_AUTH_TOKEN: ${{ github.token }}` with `packages: read`. For local installs, export a token from the GitHub CLI session before running install commands:
-
-```bash
-export NODE_AUTH_TOKEN="$(gh auth token)"
-```
-
 ## Secrets + deploy contract
 
 - Shared infrastructure credentials come from the committed `schemaVersion: 1`
