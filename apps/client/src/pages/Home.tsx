@@ -6,17 +6,17 @@ const focusAreas = [
   {
     title: "0-to-1 Product Engineering",
     description:
-      "Taking early ideas from a blank repo to shipped product across web (React, TypeScript), mobile (iOS & Android), desktop, backend APIs, and AI/agent workflows.",
+      "Taking early ideas to shipped product across web (React, TypeScript), mobile (iOS & Android), desktop, backend APIs, and AI/agent workflows.",
   },
   {
     title: "Growth, Search & Experimentation",
     description:
-      "A/B testing and traffic-experimentation frameworks, organic growth and conversion loops, multi-language Elasticsearch, and data/ML pipelines (Flink, Postgres).",
+      "A/B testing and traffic-experimentation frameworks, organic growth and conversion loops, search on Solr and Elasticsearch, and data/ML pipelines across Hadoop, Hive, Hue, Azkaban, Flink, and Temporal.",
   },
   {
     title: "Cloud & Infrastructure",
     description:
-      "AWS, GCP, Cloudflare, Kubernetes, Temporal, and Terraform/Pulumi when the work calls for standing up, securing, or scaling the platform underneath.",
+      "AWS, GCP, Cloudflare, Kubernetes, and Terraform/Pulumi when the work calls for owning the platform underneath. Private networking on Tailscale and WireGuard, built around least-privilege access.",
   },
 ] as const;
 
@@ -45,7 +45,7 @@ const experience = [
   {
     year: "2015",
     role: "SevenSenders · Founding Engineer",
-    note: "First engineering hire. Built the shipment-tracking MVP and AWS stack from a blank repo, landing the first customers.",
+    note: "First engineering hire. Built the shipment-tracking MVP and AWS stack from scratch, landing the first customers.",
   },
   {
     year: "2013",
@@ -86,7 +86,7 @@ export function Home() {
         <div className="hero-foot">
           <p className="hero-sub">
             Builder and problem solver first. Frontend, mobile, or infrastructure engineer when
-            needed. Over 20+ years I have taken products from blank repo to acquisition, built
+            needed. Over 20+ years I have taken products from first commit to production, built
             growth and experimentation systems for 15M+ users, and owned whatever layer of the stack
             the problem called for.
           </p>

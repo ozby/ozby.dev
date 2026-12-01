@@ -13,9 +13,29 @@ describe("Home", () => {
     expect(html).toContain(
       "Builder and problem solver first. Frontend, mobile, or infrastructure engineer when needed.",
     );
+    expect(html).toContain("taken products from first commit to production");
+    expect(html).not.toContain("blank repo");
+
     expect(html).toContain("0-to-1 Product Engineering");
     expect(html).toContain("Growth, Search &amp; Experimentation");
     expect(html).toContain("Cloud &amp; Infrastructure");
+
+    for (const term of [
+      "Solr",
+      "Elasticsearch",
+      "Hadoop",
+      "Hive",
+      "Hue",
+      "Azkaban",
+      "Flink",
+      "Temporal",
+      "Tailscale",
+      "WireGuard",
+      "least-privilege access",
+    ]) {
+      expect(html).toContain(term);
+    }
+
     expect(html).toContain("traffic-experimentation frameworks");
     expect(html).not.toContain("traffic routing");
     expect(html).toContain("Webpresso");
