@@ -30,7 +30,7 @@ const experience = [
   {
     year: "2022–2023",
     role: "Mymee",
-    note: "Merged two post-acquisition mobile products and multinational engineering teams into one unified iOS and Android product while staying hands-on in the codebase.",
+    note: "Merged two post-acquisition mobile products and their multinational and remote engineering teams into one unified iOS and Android product while staying hands-on in the codebase.",
   },
   {
     year: "2018–2022",
@@ -45,7 +45,7 @@ const experience = [
   {
     year: "2015",
     role: "SevenSenders · Founding Engineer",
-    note: "First engineering hire. Built the shipment-tracking MVP and AWS stack from scratch, landing the first customers.",
+    note: "First engineering hire. Built the AWS stack and shipment-tracking MVP from scratch, coordinating multiple freight forwarders and last-mile carriers to land the first customers.",
   },
   {
     year: "2013",
