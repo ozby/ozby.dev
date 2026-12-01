@@ -303,15 +303,6 @@ main {
   margin: 0;
 }
 
-.hero-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  letter-spacing: var(--label-tracking);
-  text-transform: var(--label-transform);
-  white-space: nowrap;
-}
-
 /* ─── Stats ───────────────────────────────────────────── */
 .stat-grid {
   display: grid;

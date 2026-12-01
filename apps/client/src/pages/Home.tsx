@@ -72,7 +72,7 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">Principal Engineer · Product, Growth &amp; Systems</p>
+        <p className="hero-kicker">Principal Engineer · Product, Growth &amp; Systems · Berlin</p>
         <h1 className="hero-title">
           <span className="only-light">
             Özberk
@@ -91,7 +91,6 @@ export function Home() {
             growth and experimentation systems for 15M+ users, and owned whatever layer of the stack
             the problem called for.
           </p>
-          <span className="hero-meta">Berlin</span>
         </div>
       </section>
 
