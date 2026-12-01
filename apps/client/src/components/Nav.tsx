@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { posts } from "#lib/posts";
 
 export function Nav() {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") return attr;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (typeof document !== "undefined") {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "light" || attr === "dark") return attr;
+    }
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    return "light";
   });
 
   const toggleTheme = () => {
@@ -18,18 +24,14 @@ export function Nav() {
   return (
     <nav className="nav">
       <Link to="/" className="nav-logo">
-        <span className="only-light">
-          OZBY<span className="nav-logo-tld">.DEV</span>
-        </span>
-        <span className="only-dark">
-          ozby<span className="nav-logo-tld">@dev</span>
-          <span className="nav-logo-host">:~$</span>
-        </span>
+        ozby<span className="nav-logo-tld">.dev</span>
       </Link>
       <div className="nav-links">
-        <Link to="/writing" className="nav-link">
-          Writing
-        </Link>
+        {posts.length > 0 && (
+          <Link to="/writing" className="nav-link">
+            Writing
+          </Link>
+        )}
         <a
           href="https://github.com/ozby"
           className="nav-link"
@@ -47,7 +49,7 @@ export function Nav() {
           LinkedIn
         </a>
         <button className="nav-link" type="button" onClick={toggleTheme}>
-          {theme === "dark" ? "[light]" : "[dark]"}
+          {theme === "dark" ? "light" : "dark"}
         </button>
       </div>
     </nav>

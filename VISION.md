@@ -1,37 +1,39 @@
 ---
 type: vision
-last_updated: 2026-06-12
+last_updated: 2026-12-01
 ---
 
 # ozby-dev Vision
 
-One-line summary of what this repo does. Replace this with a real description before merging.
+Personal engineering site and writing surface for Özberk Erçin at `https://ozby.dev`.
 
 ## The problem
 
-What problem does this repo solve? What pain exists today that this work addresses? 2-4 sentences. Be concrete — name the actors and the friction.
+Hiring managers, technical founders, and peers evaluating senior platform and infrastructure work need clear, verifiable facts on production systems built and current technical focus without generic marketing or AI-generated filler.
 
 ## North star
 
-> **One-line tagline that fits on a sticker.**
+> **Plain, accurate proof of principal-level platform, cloud, and AI infrastructure work.**
 
-A short paragraph elaborating the tagline. What does success look like once
-this repo has done its job?
+The site states scope, systems operated, and links to active work directly, backed by a minimal static SPA deployed on Cloudflare Workers.
 
 ## Boundaries
 
 **In scope**
 
-- Things this repo owns.
-- Surfaces it presents to consumers.
+- `apps/client`: React SPA for the home page, writing archive, and project overviews.
+- `apps/workers`: Cloudflare Worker asset serving, `/health`, and backwards-compatible Worker runtime routes.
+- `infra`: Preview and production deployment automation with Doppler/Webpresso secret isolation.
+- `apps/client/src/content/posts/`: Markdown technical posts.
 
 **Out of scope**
 
-- Things that look related but belong elsewhere — name where they belong.
-- Hypothetical "could fit here" scope that isn't earning its keep.
+- Product documentation for Webpresso (lives on `webpresso.ai`).
+- GitHub profile README (lives in `ozby/ozby`).
+- Public contact form UI (outreach goes through LinkedIn and GitHub).
 
 ## Design principles
 
-- Principle 1 — short rationale.
-- Principle 2 — short rationale.
-- Principle 3 — short rationale.
+- Concrete systems over adjectives: state what was built, at what scale, and on which stack.
+- Static-first edge delivery: prebuilt assets served via Cloudflare Workers Assets with minimal runtime surface.
+- Repository-enforced hygiene: lint, typecheck, contract tests, and secret audits block regressions before deploy.

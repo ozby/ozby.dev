@@ -73,7 +73,7 @@ Run bounded affected typecheck, lint, format, tests, policy and blueprint checks
 
 ## Communicate
 
-Explain rationale, tradeoffs, and verification. Commit, push and open the PR for finished work without asking (`land-policy` § Ship finished work). Before opening/updating a PR, prefill model disclosure, `Review artifact/verdict`, and session id (`wp session-info`), or add `Review-skip: SKIP <specific reason>` / `Session-skip: SKIP <reason>`. Record durable decisions in the ADR/planning surface.
+Explain rationale, tradeoffs, and verification. Commit, push and open PRs without asking (`land-policy` § Ship finished work); if a merge queue/bot is configured (Mergify, GitHub, Graphite, Aviator, Trunk, Kodiak, bors), enqueue via its label/command rather than direct merge or auto-merge. Prefill model disclosure, `Review artifact/verdict`, and `wp session-info`, or `Review-skip: SKIP <specific reason>` / `Session-skip: SKIP <reason>`.
 
 <!-- <<< managed by webpresso (operating-contract) -->
 

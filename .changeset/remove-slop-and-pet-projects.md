@@ -1,5 +1,5 @@
 ---
-"@ozby-dev/client": patch
+"ozby-dev": patch
 ---
 
-Simplify site copy, remove contact and pet projects, and link webpresso.ai.
+Rewrite site copy for principal platform and AI infrastructure positioning, showcase Webpresso, and fix root package changeset targeting.

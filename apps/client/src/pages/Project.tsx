@@ -71,7 +71,7 @@ export function Project() {
 
       {project.why.trim().length > 0 && (
         <section>
-          <h2 className="why-heading">Why I built this</h2>
+          <h2 className="why-heading">Overview</h2>
           <div className="prose" dangerouslySetInnerHTML={{ __html: whyHtml }} />
         </section>
       )}

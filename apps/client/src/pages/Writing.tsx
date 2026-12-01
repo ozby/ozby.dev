@@ -11,7 +11,7 @@ export function Writing() {
     return (
       <>
         <h1 className="page-title">Writing</h1>
-        <p className="empty-state">No essays published yet.</p>
+        <p className="empty-state">No posts published yet.</p>
       </>
     );
   }

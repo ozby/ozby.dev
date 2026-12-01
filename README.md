@@ -1,16 +1,16 @@
 # ozby.dev
 
-Personal landing page + blog for Özberk Erçin. Workspace split app: `apps/client` React frontend, `apps/workers` Worker runtime, `infra` deploy surface.
+Personal engineering site and writing surface for Özberk Erçin. Workspace split app: `apps/client` React frontend, `apps/workers` Worker runtime, `infra` deploy surface.
 
 **Live:** https://ozby.dev · **Preview (main):** https://preview-main.ozby.dev
 
 ## Stack
 
-- React 19 + React Router v7 — SPA with `/`, `/writing`, `/writing/:slug`, `/projects/:slug`
-- Cloudflare Workers Assets — `not_found_handling: single-page-application`
-- Blog: `.md` files in `apps/client/src/content/posts/` → `gray-matter` + `marked` + `highlight.js`
-- Fonts: Geist + Geist Mono (self-hosted via `@fontsource-variable`)
-- Design: zinc palette, CSS custom properties, `prefers-color-scheme` light/dark
+- React 19 + React Router v7: SPA with `/`, `/writing`, `/writing/:slug`, `/projects/:slug` (plus `/projects/agent-kit` redirect to `/projects/webpresso`)
+- Cloudflare Workers Assets: `not_found_handling: single-page-application`
+- Blog: `.md` files in `apps/client/src/content/posts/` -> `gray-matter` + `marked` + `highlight.js`
+- Fonts: Archivo + Geist + Geist Mono (`@fontsource-variable` + Google Fonts)
+- Design: Swiss poster light mode and monospace dark mode (`prefers-color-scheme` + manual toggle)
 
 ## Writing a post
 
@@ -33,13 +33,13 @@ Edit `apps/client/src/projects.ts` and add an entry to the array:
 
 ```ts
 {
-  slug: 'my-project',
-  name: 'my-project',
-  summary: 'One-line description for the projects list.',
-  url: 'https://github.com/ozby/my-project',
-  tech: ['TypeScript', 'Cloudflare Workers'],
-  demoUrl: 'https://my-project.ozby.dev',   // optional
-  why: 'Why you built it, in plain prose.',
+  slug: "my-project",
+  name: "my-project",
+  summary: "One-line description for the projects list.",
+  url: "https://github.com/ozby/my-project",
+  tech: ["TypeScript", "Cloudflare Workers"],
+  demoUrl: "https://my-project.ozby.dev", // optional
+  why: "Why you built it, in plain prose.",
 }
 ```
 
@@ -78,7 +78,7 @@ wp secrets doctor --profile preview --json
 - On install, the repo automatically seeds the runtime secret-manager metadata
   into the repo's git common dir at `webpresso/secrets.json` (so linked
   worktrees share the same runtime metadata) when it is missing.
-- Secret-scoped execution now goes through shared `wp` surfaces (`wp preview`,
+- Secret-scoped execution goes through shared `wp` surfaces (`wp preview`,
   `wp deploy`, `wp ci act`, and `wp secrets run --sink <sink> --profile <name> -- <cmd>`).
 
 - Dry-run deploy stays secret-free:
@@ -111,19 +111,16 @@ manager instead of hardcoding repo-local env files or ad hoc provider commands.
 wp run verify:secrets
 ```
 
-## Contact Form Production Gates
+## Worker runtime routes
 
-The `/contact` route loads its public Turnstile site key at runtime from `/api/contact/config`; the Worker keeps the matching server-side secret in runtime bindings. Production is not complete until these checks are done:
+The public client routes outreach through LinkedIn and GitHub (there is no `/contact` frontend route). In `apps/workers`, `/health`, `/api/contact`, and `/api/contact/config` remain intact for Worker runtime and deploy contract verification:
 
-- Onboard `ozby.dev` in Cloudflare Email Sending and verify bounce/SPF/DKIM/DMARC DNS records.
-- Approve `info@ozby.dev` as the sender and keep the Wrangler `send_email` binding restricted to that sender only.
-- Set `CONTACT_TURNSTILE_SITE_KEY` and `CONTACT_TURNSTILE_SECRET_KEY` through Worker secrets or the repo secret-provider flow; do not create `.env` or `.dev.vars` files.
-- Confirm Workers Paid is active before sending customer confirmations to arbitrary customer email addresses.
-- Submit one real production form and confirm the internal recipient receives the message and the customer receives the confirmation.
+- `ozby.dev` Cloudflare Email Sending DNS records (SPF/DKIM/DMARC) and `info@ozby.dev` sender approval protect `/api/contact`.
+- `CONTACT_TURNSTILE_SITE_KEY` and `CONTACT_TURNSTILE_SECRET_KEY` resolve through Worker secrets or the repo secret-provider flow (no `.env` or `.dev.vars` files).
 
 ## GitHub deploy workflows
 
-This repo now uses thin caller workflows that delegate to the shared
+This repo uses thin caller workflows that delegate to the shared
 `webpresso/github-actions` reusable deploy harness by immutable commit SHA while keeping the
 repo-local commands here:
 
