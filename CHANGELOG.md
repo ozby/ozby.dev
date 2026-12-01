@@ -1,5 +1,12 @@
 # ozby-dev
 
+## 0.1.8
+
+### Patch Changes
+
+- b5f2b04: Rewrite site copy around 0-to-1 product, growth, search/ML, and full-stack builder positioning, showcase Webpresso, and exclude first-party @webpresso/forms from pnpm minimumReleaseAge.
+- 7f5ed46: Clarify Mymee (multinational and remote teams) and SevenSenders (freight forwarders and last-mile carriers) experience copy.
+
 ## 0.1.7
 
 ### Patch Changes
