@@ -83,6 +83,7 @@ export function Home() {
             Özberk Erçin<span className="accent">.</span>
           </span>
         </h1>
+        <p className="hero-tagline">From Geocities in 1999 to Agent Harnesses in 2026</p>
         <div className="hero-foot">
           <p className="hero-sub">
             Builder and problem solver first. Frontend, mobile, or infrastructure engineer when

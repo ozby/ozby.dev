@@ -280,12 +280,19 @@ main {
   color: var(--accent);
 }
 
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 20px 0 0;
+}
+
 .hero-foot {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  margin-top: 40px;
+  margin-top: 28px;
 }
 
 .hero-sub {
