@@ -6,13 +6,18 @@ import { describe, expect, it } from "vitest";
 import { Home } from "./Home";
 
 describe("Home", () => {
-  it("renders principal platform & infrastructure positioning without shell cosplay or em-dashes", () => {
+  it("renders builder-first product, growth, and systems positioning without shell cosplay or em-dashes", () => {
     const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Home)));
 
-    expect(html).toContain("Principal Platform &amp; Infrastructure Engineer");
-    expect(html).toContain("LLM &amp; Agent Infrastructure");
-    expect(html).toContain("Cloud &amp; Kubernetes Platforms");
-    expect(html).toContain("Data &amp; Product Systems");
+    expect(html).toContain("Principal Engineer · Product, Growth &amp; Systems");
+    expect(html).toContain(
+      "Builder and problem solver first. Frontend, mobile, or infrastructure engineer when needed.",
+    );
+    expect(html).toContain("0-to-1 Product Engineering");
+    expect(html).toContain("Growth, Search &amp; Experimentation");
+    expect(html).toContain("Cloud &amp; Infrastructure");
+    expect(html).toContain("traffic-experimentation frameworks");
+    expect(html).not.toContain("traffic routing");
     expect(html).toContain("Webpresso");
     expect(html).toContain("https://webpresso.ai");
     expect(html).not.toContain('class="project-name"><span class="only-dark">webpresso.ai</span>');

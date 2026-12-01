@@ -2,4 +2,4 @@
 "ozby-dev": patch
 ---
 
-Rewrite site copy for principal platform and AI infrastructure positioning, showcase Webpresso, and fix root package changeset targeting.
+Rewrite site copy around 0-to-1 product, growth, and full-stack systems engineering, showcase Webpresso, and fix root package changeset targeting.

@@ -9,11 +9,11 @@ Personal engineering site and writing surface for Özberk Erçin at `https://ozb
 
 ## The problem
 
-Hiring managers, technical founders, and peers evaluating senior platform and infrastructure work need clear, verifiable facts on production systems built and current technical focus without generic marketing or AI-generated filler.
+Hiring managers, technical founders, and peers evaluating senior 0-to-1 product, growth, and systems engineering work need clear, verifiable facts on production systems built and current technical focus without generic marketing or AI-generated filler.
 
 ## North star
 
-> **Plain, accurate proof of principal-level platform, cloud, and AI infrastructure work.**
+> **Plain, accurate proof of principal-level product, growth, and systems engineering.**
 
 The site states scope, systems operated, and links to active work directly, backed by a minimal static SPA deployed on Cloudflare Workers.
 

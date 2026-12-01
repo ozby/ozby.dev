@@ -4,53 +4,53 @@ import { projects } from "#projects";
 
 const focusAreas = [
   {
-    title: "LLM & Agent Infrastructure",
+    title: "0-to-1 Product Engineering",
     description:
-      "Agent harnesses, MCP tool servers, Temporal workflow orchestration, isolated execution environments, and repo-level verification gates.",
+      "Taking early ideas from a blank repo to shipped product across web (React, TypeScript), mobile (iOS & Android), desktop, backend APIs, and AI/agent workflows.",
   },
   {
-    title: "Cloud & Kubernetes Platforms",
+    title: "Growth, Search & Experimentation",
     description:
-      "AWS, GCP, and Cloudflare foundations in Terraform and Pulumi. Hybrid Kubernetes clusters, private networking and VPNs, ephemeral PR previews, and local Tilt loops.",
+      "A/B testing and traffic-experimentation frameworks, organic growth and conversion loops, multi-language Elasticsearch, and data/ML pipelines (Flink, Postgres).",
   },
   {
-    title: "Data & Product Systems",
+    title: "Cloud & Infrastructure",
     description:
-      "Stream and batch pipelines (Flink, Postgres, Elasticsearch), experimentation and A/B testing frameworks, and greenfield backend and web architecture.",
+      "AWS, GCP, Cloudflare, Kubernetes, Temporal, and Terraform/Pulumi when the work calls for standing up, securing, or scaling the platform underneath.",
   },
 ] as const;
 
 const experience = [
   {
     year: "2024–now",
-    role: "Independent · Principal Platform & AI Infra",
-    note: "Hybrid Kubernetes platforms, Temporal orchestration, multi-cloud IaC, and LLM/agent infrastructure for AI and climate-tech startups. Creator of Webpresso.",
+    role: "Independent · Principal Engineer",
+    note: "Building Webpresso and partnering with early-stage AI and climate-tech startups across 0-to-1 products, LLM workflows, Temporal orchestration, and hybrid Kubernetes platforms.",
     current: true,
   },
   {
     year: "2022–2023",
     role: "Mymee",
-    note: "Consolidated two post-acquisition mobile and backend codebases, CI/CD pipelines, and multinational engineering teams into one unified platform.",
+    note: "Merged two post-acquisition mobile products and multinational engineering teams into one unified iOS and Android product while staying hands-on in the codebase.",
   },
   {
     year: "2018–2022",
     role: "Breakthrough Health · Founding Engineer",
-    note: "Architected and built Emilyn across iOS, Android, and cloud backend, growing to 60k+ multiple sclerosis patients through acquisition by Mymee.",
+    note: "Built Emilyn from scratch into the #1 multiple sclerosis app on iOS and Android, reaching 60k+ patients before acquisition by Mymee in 2022.",
   },
   {
     year: "2016",
     role: "ResearchGate · Senior Software Engineer",
-    note: "Growth data and ML pipelines, traffic routing, and A/B experimentation infrastructure as active users doubled to 15M+. Led Hadoop-to-Flink and YUI-to-React migrations.",
+    note: "Built growth data and ML pipelines, A/B testing, and traffic-experimentation frameworks as organic traffic doubled in two years to 15M+ active users. Led YUI-to-React and Hadoop-to-Flink migrations.",
   },
   {
     year: "2015",
     role: "SevenSenders · Founding Engineer",
-    note: "First engineering hire. Built the AWS infrastructure and logistics tracking platform from zero through first enterprise customers.",
+    note: "First engineering hire. Built the shipment-tracking MVP and AWS stack from a blank repo, landing the first customers.",
   },
   {
     year: "2013",
     role: "GetYourGuide · Software Engineer",
-    note: "Built the in-house A/B testing framework, multi-language Elasticsearch search stack, and conversion pipeline.",
+    note: "Built the A/B testing framework from scratch, multi-language Elasticsearch, and search conversion improvements.",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">Principal Platform &amp; Infrastructure Engineer</p>
+        <p className="hero-kicker">Principal Engineer · Product, Growth &amp; Systems</p>
         <h1 className="hero-title">
           <span className="only-light">
             Özberk
@@ -85,9 +85,10 @@ export function Home() {
         </h1>
         <div className="hero-foot">
           <p className="hero-sub">
-            20+ years building and operating production systems. I work hands-on across cloud
-            foundations, Kubernetes, data pipelines, and LLM/agent infrastructure on AWS, GCP, and
-            Cloudflare.
+            Builder and problem solver first. Frontend, mobile, or infrastructure engineer when
+            needed. Over 20+ years I have taken products from blank repo to acquisition, built
+            growth and experimentation systems for 15M+ users, and owned whatever layer of the stack
+            the problem called for.
           </p>
           <span className="hero-meta">Berlin</span>
         </div>
@@ -177,8 +178,8 @@ export function Home() {
 
       <section className="section-block flush">
         <p className="availability-note">
-          Available for hands-on principal/staff platform, Kubernetes, and AI infrastructure work,
-          advisory, or full-time technical roles. Reach out on{" "}
+          Available for hands-on principal/staff engineering, 0-to-1 product and AI builds, growth
+          systems, or technical advisory. Reach out on{" "}
           <a href="https://linkedin.com/in/ozberk-ercin/" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>{" "}
