@@ -1,6 +1,6 @@
 {
   "releaseKind": "version_pr",
-  "releaseVersion": "0.1.5",
+  "releaseVersion": "0.1.7",
   "durableObjectMigration": "none",
   "rolloutMode": "direct",
   "requiredChecks": [

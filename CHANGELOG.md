@@ -1,5 +1,17 @@
 # ozby-dev
 
+## 0.1.7
+
+### Patch Changes
+
+- 80b65d9: Route /health through the Worker via assets.run_worker_first so production returns JSON health responses instead of SPA HTML.
+
+## 0.1.6
+
+### Patch Changes
+
+- 7395164: Simplify site copy, remove contact and pet projects, and link webpresso.ai.
+
 ## 0.1.5
 
 ### Patch Changes
