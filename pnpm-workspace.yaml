@@ -5,7 +5,8 @@ packages:
 
 catalog:
   "@webpresso/app-config": "0.5.1"
-  "@webpresso/forms": "^0.1.2"
+  "@webpresso/forms": "^0.2.0"
+  "@webpresso/runtime": "^1.2.0"
   "@types/node": ^22.19.21
   "@stryker-mutator/core": ^9.6.1
   "@stryker-mutator/vitest-runner": ^9.6.1
