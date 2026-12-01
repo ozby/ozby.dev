@@ -1,6 +1,6 @@
 ---
 type: blueprint
-status: in-progress
+status: completed
 complexity: S
 created: "2026-07-18"
 last_updated: "2026-12-01"
@@ -36,6 +36,7 @@ review_dispositions:
     disposition: fixed
     evidence: "Split .changeset/remove-slop-and-pet-projects.md into dedicated infra-lane Task 1.3."
 progress: 100% (3/3 tasks done, 0 blocked, updated 2026-12-01)
+completed_at: "2026-12-01"
 ---
 
 <!-- wp-blueprint-source-v1 {"blueprint_id":"f1ff8344-ee74-4937-905d-5307eb769c64","head_id":"e4b144d1-7540-4640-8674-dededc6e53f3","content_version_id":"943b5950-fe0e-4a0b-ac7a-6a5ef811f003","relationship_revision_id":"5124f08a-307b-453e-ad4d-93cc3d962670"} -->
@@ -103,11 +104,11 @@ Owned files: VISION.md, README.md. Replace all scaffold placeholders in VISION.m
 #### Task 2.2: Fix root package changeset targeting ozby-dev and verify deploy contract
 <!-- wp-blueprint-task-v1 {"id":"dc4944ad-90d4-434a-bb9a-40c07a672fc3","ref":"2.2"} -->
 
-**Status:** in-progress
+**Status:** done
 **Verification:**
 
 ```webpresso-evidence-v1
-[{"command":"wp run changeset:status && wp run deploy:dry-run && wp audit blueprint-lifecycle","exit_code":0,"kind":"test","result":"pass","ts":"2026-12-01T21:36:00Z"}]
+[{"command":"wp run changeset:status && wp run deploy:dry-run && wp audit blueprint-lifecycle","exit_code":0,"kind":"test","result":"pass","ts":"2026-12-01T22:11:00Z"}]
 ```
 **Wave:** 2
 **Lane:** infra
@@ -119,6 +120,17 @@ Owned file: .changeset/remove-slop-and-pet-projects.md. Replace unversioned '"@o
 - [x] .changeset/remove-slop-and-pet-projects.md targets only 'ozby-dev': patch with updated summary
 - [x] wp run changeset:status reports ozby-dev as the sole package bumped at patch (0 minor, 0 major)
 - [x] wp run deploy:dry-run and wp audit blueprint-lifecycle pass
+
+## Completion Summary
+
+### Deliverables
+
+Rewrote ozby.dev copy around 0-to-1 product, growth, search/ML, and full-stack builder positioning
+Updated VISION.md, README.md, .changeset/remove-slop-and-pet-projects.md, and excluded first-party @webpresso/forms from minimumReleaseAge
+
+### Impact
+
+Clear hiring signal on ozby.dev and unblocked blueprint finalization and Changesets release pipeline
 
 ## Trust Dossier
 
@@ -151,15 +163,15 @@ Owned file: .changeset/remove-slop-and-pet-projects.md. Replace unversioned '"@o
 
 | Gate | Command | Expected outcome | Last result | Defer |
 | --- | --- | --- | --- | --- |
-| Format Home.tsx | wp format --check --files apps/client/src/pages/Home.tsx | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format Nav.tsx | wp format --check --files apps/client/src/components/Nav.tsx | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format Footer.tsx | wp format --check --files apps/client/src/components/Footer.tsx | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format projects.ts | wp format --check --files apps/client/src/projects.ts | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format Project.tsx | wp format --check --files apps/client/src/pages/Project.tsx | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format Writing.tsx | wp format --check --files apps/client/src/pages/Writing.tsx | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format main.tsx | wp format --check --files apps/client/src/main.tsx | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format VISION.md | wp format --check --files VISION.md | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
-| Format README.md | wp format --check --files README.md | pass | deferred: pre-implementation (explicit defer marker) [prepared head 03b003ca4b46648d02f4f4805d54445cce25f246] | pre-implementation |
+| Format Home.tsx | wp format --check --files apps/client/src/pages/Home.tsx | pass | pass at 2026-12-01T22:12:21.579Z [command b1da03a4263db381] | pre-implementation |
+| Format Nav.tsx | wp format --check --files apps/client/src/components/Nav.tsx | pass | pass at 2026-12-01T22:12:21.579Z [command a18bcb6a62c71d68] | pre-implementation |
+| Format Footer.tsx | wp format --check --files apps/client/src/components/Footer.tsx | pass | pass at 2026-12-01T22:12:21.579Z [command 7d2f8faad410f677] | pre-implementation |
+| Format projects.ts | wp format --check --files apps/client/src/projects.ts | pass | pass at 2026-12-01T22:12:21.579Z [command e8d54b980138c6e2] | pre-implementation |
+| Format Project.tsx | wp format --check --files apps/client/src/pages/Project.tsx | pass | pass at 2026-12-01T22:12:21.579Z [command b5f9aa5a0896a0ff] | pre-implementation |
+| Format Writing.tsx | wp format --check --files apps/client/src/pages/Writing.tsx | pass | pass at 2026-12-01T22:12:21.579Z [command a0200b0516e0e654] | pre-implementation |
+| Format main.tsx | wp format --check --files apps/client/src/main.tsx | pass | pass at 2026-12-01T22:12:21.579Z [command 1907bfe3cab277cd] | pre-implementation |
+| Format VISION.md | wp format --check --files VISION.md | pass | pass at 2026-12-01T22:12:21.579Z [command 7b5acf20fea92efe] | pre-implementation |
+| Format README.md | wp format --check --files README.md | pass | pass at 2026-12-01T22:12:21.579Z [command 1d19d7e3a5c23979] | pre-implementation |
 
 ### Residual Unknowns
 
