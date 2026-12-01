@@ -22,8 +22,11 @@ catalogs:
       specifier: 0.5.1
       version: 0.5.1
     '@webpresso/forms':
-      specifier: ^0.1.2
-      version: 0.1.2
+      specifier: ^0.2.0
+      version: 0.2.0
+    '@webpresso/runtime':
+      specifier: ^1.2.0
+      version: 1.2.0
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
@@ -136,7 +139,10 @@ importers:
     dependencies:
       '@webpresso/forms':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
+      '@webpresso/runtime':
+        specifier: 'catalog:'
+        version: 1.2.0(react@19.2.7)
     devDependencies:
       '@cloudflare/vitest-pool-workers':
         specifier: ^0.16.10
@@ -394,6 +400,14 @@ packages:
 
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
+
+  '@clack/core@1.6.0':
+    resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
+    engines: {node: '>= 20.12.0'}
+
+  '@clack/prompts@1.9.0':
+    resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
+    engines: {node: '>= 20.12.0'}
 
   '@cloudflare/kv-asset-handler@0.5.0':
     resolution: {integrity: sha512-jxQYkj8dSIzc0cD6cMMNdOc1UVjqSqu8BZdor5s8cGjW2I8BjODt/kWPVdY+u9zj3ms75Q5qaZgnxUad83+eAg==}
@@ -2691,9 +2705,31 @@ packages:
     resolution: {integrity: sha512-GWVp/3wj8siG13F3T5qndb0hIPE7RvsG0J4DRrs4Xbc1z4GdvnPuGI0DM0cD1KdVkUAf9xiygtQDs/9bdMuQrg==}
     engines: {node: '>=24'}
 
-  '@webpresso/forms@0.1.2':
-    resolution: {integrity: sha512-qXfGdZY4gY9PDbWe8pk+nPzQALLGtz+GVXOzEPvQ1MPWRVnSnN0GqbPC9754azmkUPI66miI4uKGeMdAvxking==}
+  '@webpresso/forms@0.2.0':
+    resolution: {integrity: sha512-H3MeoembBjYoCK6qtFjvo7WlhltZk0SQk5yyrX6QwZ54s8XHiOEoUbbeP97Zv3d602DDTJeZBpImlwbzDEen4A==}
     engines: {node: '>=24'}
+
+  '@webpresso/runtime@1.2.0':
+    resolution: {integrity: sha512-4UXGv8W9aZIUt1X76t+xkHsD6BX0wzHzguIidK0k9Swb73Uj7PuSzLz9/fXpRu1m7TeOWtzfscvS0E5ZGICFoA==}
+    engines: {node: '>=24'}
+    hasBin: true
+    peerDependencies:
+      better-auth: ^1.6.9
+      hono: ^4.12.18
+      i18next: ^25.6.3
+      react: ^19.2.1
+      react-i18next: ^16.3.5
+    peerDependenciesMeta:
+      better-auth:
+        optional: true
+      hono:
+        optional: true
+      i18next:
+        optional: true
+      react:
+        optional: true
+      react-i18next:
+        optional: true
 
   '@yuku-codegen/binding-darwin-arm64@0.5.48':
     resolution: {integrity: sha512-yo96Oef12WzqnphInfz/eexVse3+kWgfGS5g2S3rFS3dcGn1ENW9xLFDZUP9rh+yP76DOq38wBoFi1+I9+6qBg==}
@@ -4140,6 +4176,10 @@ packages:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
 
+  sisteransi@2.0.0:
+    resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
+    engines: {node: '>=20'}
+
   slash@3.0.0:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
     engines: {node: '>=8'}
@@ -4290,6 +4330,9 @@ packages:
   tree-kill@1.2.2:
     resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
     hasBin: true
+
+  ts-pattern@5.9.2:
+    resolution: {integrity: sha512-qAf+7M7Jjk7uebZeIo9uEzyintfuRtgHdzM9dqxRKcMi2dt76Ec+FH2wW3bnU9TuGLkZIJLoLs7cCQnU7Tu8ig==}
 
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
@@ -4758,6 +4801,9 @@ packages:
   zod@4.4.3:
     resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
 snapshots:
 
   '@azu/format-text@1.0.2': {}
@@ -5128,6 +5174,19 @@ snapshots:
       fs-extra: 7.0.1
       human-id: 4.2.0
       prettier: 2.8.8
+
+  '@clack/core@1.6.0':
+    dependencies:
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.2
+      sisteransi: 2.0.0
+
+  '@clack/prompts@1.9.0':
+    dependencies:
+      '@clack/core': 1.6.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.2
+      sisteransi: 2.0.0
 
   '@cloudflare/kv-asset-handler@0.5.0': {}
 
@@ -7033,7 +7092,16 @@ snapshots:
 
   '@webpresso/app-core@0.2.1': {}
 
-  '@webpresso/forms@0.1.2': {}
+  '@webpresso/forms@0.2.0': {}
+
+  '@webpresso/runtime@1.2.0(react@19.2.7)':
+    dependencies:
+      '@clack/prompts': 1.9.0
+      execa: 9.6.1
+      ts-pattern: 5.9.2
+      zod: 4.6.7
+    optionalDependencies:
+      react: 19.2.7
 
   '@yuku-codegen/binding-darwin-arm64@0.5.48':
     optional: true
@@ -8374,6 +8442,8 @@ snapshots:
       mrmime: 2.0.1
       totalist: 3.0.1
 
+  sisteransi@2.0.0: {}
+
   slash@3.0.0: {}
 
   slash@5.1.0: {}
@@ -8497,6 +8567,8 @@ snapshots:
   totalist@3.0.1: {}
 
   tree-kill@1.2.2: {}
+
+  ts-pattern@5.9.2: {}
 
   tslib@2.8.1: {}
 
@@ -8979,3 +9051,5 @@ snapshots:
   zod@3.25.76: {}
 
   zod@4.4.3: {}
+
+  zod@4.6.7: {}

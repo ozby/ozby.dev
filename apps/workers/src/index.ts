@@ -4,6 +4,7 @@ import {
   type EmailBinding,
 } from "@webpresso/forms";
 import { createTurnstileVerifier } from "@webpresso/forms/adapters/turnstile";
+import { jsonNoStore } from "@webpresso/runtime/http";
 
 export type WorkerEnv = Pick<Env, "ASSETS"> & {
   readonly EMAIL?: EmailBinding;
@@ -36,11 +37,6 @@ const CONTACT_FORM_CONFIG: ContactFormConfig = {
   ],
 };
 
-const noStoreJsonHeaders = {
-  "cache-control": "no-store",
-  "content-type": "application/json; charset=utf-8",
-} as const;
-
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
@@ -54,18 +50,11 @@ export default {
     }
 
     if (request.method === "GET" && url.pathname === "/api/contact/config") {
-      return new Response(
-        JSON.stringify({ turnstileSiteKey: env.CONTACT_TURNSTILE_SITE_KEY ?? "" }),
-        {
-          headers: noStoreJsonHeaders,
-        },
-      );
+      return jsonNoStore({ turnstileSiteKey: env.CONTACT_TURNSTILE_SITE_KEY ?? "" });
     }
 
     if (request.method === "GET" && url.pathname === "/health") {
-      return new Response(JSON.stringify({ ok: true, service: "ozby.dev" }), {
-        headers: noStoreJsonHeaders,
-      });
+      return jsonNoStore({ ok: true, service: "ozby.dev" });
     }
 
     return env.ASSETS.fetch(request);

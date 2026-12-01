@@ -12,7 +12,8 @@
     "lint": "wp lint"
   },
   "dependencies": {
-    "@webpresso/forms": "catalog:"
+    "@webpresso/forms": "catalog:",
+    "@webpresso/runtime": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.16.10",
