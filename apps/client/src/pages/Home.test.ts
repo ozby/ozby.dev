@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
@@ -6,10 +7,10 @@ import { describe, expect, it } from "vitest";
 import { Home } from "./Home";
 
 describe("Home", () => {
-  it("renders builder-first product, growth, and systems positioning without shell cosplay or em-dashes", () => {
+  it("renders builder-first product, growth, and infrastructure positioning without shell cosplay or em-dashes", () => {
     const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Home)));
 
-    expect(html).toContain("Principal Engineer · Product, Growth &amp; Systems · Berlin");
+    expect(html).toContain("Independent Builder · Product, Growth &amp; Infrastructure · Berlin");
     expect(html).not.toContain('class="hero-meta"');
     expect(html).toContain("From Geocities in 1999 to Agent Harnesses in 2026");
     expect(html).toContain(
@@ -47,12 +48,22 @@ describe("Home", () => {
     for (const company of [
       "ResearchGate",
       "Breakthrough Health",
-      "Mymee",
+      "Mymee · Head of Engineering",
+      "Independent Builder",
       "SevenSenders",
       "GetYourGuide",
     ]) {
       expect(html).toContain(company);
     }
+
+    const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+    expect(indexHtml).toContain(
+      "<title>Özberk Erçin · Independent Builder · Product, Growth &amp; Infrastructure</title>",
+    );
+    expect(indexHtml).toContain(
+      'content="Özberk Erçin · Independent Builder · Product, Growth &amp; Infrastructure"',
+    );
+    expect(indexHtml).toContain("0-to-1 products, growth, and infrastructure in Berlin.");
 
     expect(html).toContain("https://linkedin.com/in/ozberk-ercin/");
     expect(html).not.toContain("$ ls");
