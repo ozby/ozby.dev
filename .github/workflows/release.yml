@@ -6,12 +6,13 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
   pull-requests: write
   packages: write
+  actions: write
   id-token: write
   # cloudflare-preview/production request `checks: read`; a job-level
   # permissions block REPLACES defaults, so it must be granted here or the
@@ -70,3 +71,67 @@ jobs:
       runner: ubuntu-latest
     secrets:
       ci_secret_provider_token: ${{ secrets.CI_SECRET_PROVIDER_TOKEN_PRODUCTION }}
+
+  auto-merge-release-pr:
+    needs: gate
+    if: ${{ needs.gate.outputs.should_deploy != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Trigger wp-check and squash-merge Version Packages PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MERGE_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
+        run: |
+          set -euo pipefail
+          pr_info=$(gh pr list \
+            --repo "$GH_REPO" \
+            --head changeset-release/main \
+            --state open \
+            --json number,headRefOid \
+            --jq 'if length > 0 then "\(.[0].number) \(.[0].headRefOid)" else "" end')
+          if [ -z "$pr_info" ]; then
+            echo "No open changeset-release/main PR found."
+            exit 0
+          fi
+
+          pr_number=${pr_info%% *}
+          head_sha=${pr_info#* }
+          echo "Found Version Packages PR #$pr_number at $head_sha"
+
+          check_wp_status() {
+            gh api "repos/${GH_REPO}/commits/${head_sha}/check-runs" \
+              --jq '[.check_runs[] | select(.name == "wp-check")] | sort_by(.id) | last | if . == null then "" elif .status != "completed" then .status else .conclusion end'
+          }
+
+          status=$(check_wp_status)
+          if [ -z "$status" ]; then
+            echo "Dispatching ci.yml for changeset-release/main..."
+            gh workflow run ci.yml --repo "$GH_REPO" --ref changeset-release/main
+          fi
+
+          for _ in $(seq 1 36); do
+            status=$(check_wp_status)
+            echo "wp-check status: ${status:-pending}"
+            if [ "$status" = "success" ]; then
+              break
+            fi
+            if [ -n "$status" ] && [ "$status" != "queued" ] && [ "$status" != "in_progress" ] && [ "$status" != "pending" ] && [ "$status" != "waiting" ] && [ "$status" != "requested" ]; then
+              echo "wp-check ended with non-success conclusion: $status"
+              exit 1
+            fi
+            sleep 15
+          done
+
+          if [ "$status" != "success" ]; then
+            echo "Timed out waiting for wp-check on $head_sha (last status: ${status:-none})"
+            exit 1
+          fi
+
+          if [ -z "$MERGE_TOKEN" ]; then
+            echo "::notice::wp-check passed for Version Packages PR #$pr_number. Add repository secret RELEASE_AUTOMATION_TOKEN (fine-grained PAT with Contents + Pull requests read/write on $GH_REPO) to auto-merge and trigger the production deploy automatically."
+            exit 0
+          fi
+
+          GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr_number" --repo "$GH_REPO" --squash --delete-branch --match-head-commit "$head_sha"
