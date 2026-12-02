@@ -78,4 +78,21 @@ describe("ozby-dev CI governance contract", () => {
     expect(preview).toContain("github.event.pull_request.head.ref != 'changeset-release/main'");
     expect(security).toContain("github.event.pull_request.head.ref != 'changeset-release/main'");
   });
+
+  it("auto-triggers wp-check, merges Version Packages PRs, and deploys via push to main", () => {
+    const release = readRepoFile(".github/workflows/release.yml");
+
+    expect(release).not.toContain("workflow_dispatch:");
+    expect(release).toContain("cancel-in-progress: false");
+    expect(release).toContain("actions: write");
+    expect(release).toContain("auto-merge-release-pr:");
+    expect(release).toContain("needs.gate.outputs.should_deploy != 'true'");
+    expect(release).toContain(
+      'gh workflow run ci.yml --repo "$GH_REPO" --ref changeset-release/main',
+    );
+    expect(release).toContain("secrets.RELEASE_AUTOMATION_TOKEN");
+    expect(release).toContain(
+      'gh pr merge "$pr_number" --repo "$GH_REPO" --squash --delete-branch --match-head-commit "$head_sha"',
+    );
+  });
 });
