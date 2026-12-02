@@ -1,5 +1,11 @@
 # ozby-dev
 
+## 0.1.10
+
+### Patch Changes
+
+- 3d84d03: Wire Webpresso Merge Queue and App-token Changesets release pipeline
+
 ## 0.1.9
 
 ### Patch Changes
