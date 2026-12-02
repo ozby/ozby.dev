@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "wp-queue/**"]
   pull_request:
   workflow_dispatch:
 
@@ -51,7 +51,7 @@ jobs:
       - run: wp audit blueprint-lifecycle
 
   mutation:
-    if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Version Packages') }}
+    if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Version Packages') && !startsWith(github.ref, 'refs/heads/wp-queue/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
