@@ -29,7 +29,7 @@ const experience = [
   },
   {
     year: "2022–2023",
-    role: "Mymee",
+    role: "Mymee · Head of Engineering",
     note: "Merged two post-acquisition mobile products and their multinational and remote engineering teams into one unified iOS and Android product while staying hands-on in the codebase.",
   },
   {
