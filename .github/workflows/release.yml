@@ -12,7 +12,6 @@ permissions:
   contents: write
   pull-requests: write
   packages: write
-  actions: write
   id-token: write
   # cloudflare-preview/production request `checks: read`; a job-level
   # permissions block REPLACES defaults, so it must be granted here or the
