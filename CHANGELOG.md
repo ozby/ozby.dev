@@ -1,5 +1,11 @@
 # ozby-dev
 
+## 0.1.9
+
+### Patch Changes
+
+- 004df0c: Add Head of Engineering title for Mymee and update positioning copy to Independent Builder · Product, Growth & Infrastructure.
+
 ## 0.1.8
 
 ### Patch Changes
