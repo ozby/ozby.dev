@@ -72,7 +72,9 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">Independent Builder · Product, Growth &amp; Systems · Berlin</p>
+        <p className="hero-kicker">
+          Independent Builder · Product, Growth &amp; Infrastructure · Berlin
+        </p>
         <h1 className="hero-title">
           <span className="only-light">
             Özberk
