@@ -27,7 +27,7 @@
     "@types/react-dom": "^19.2.3",
     "@webpresso/app-config": "catalog:",
     "typescript": "catalog:",
-    "vite": "^8.1.5",
+    "vite": "~8.2.6",
     "vitest": "catalog:"
   }
 }

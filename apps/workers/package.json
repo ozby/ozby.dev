@@ -16,7 +16,7 @@
     "@webpresso/runtime": "catalog:"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@cloudflare/vitest-plugin": "^1.10.2",
     "@types/node": "catalog:",
     "@webpresso/app-config": "catalog:",
     "typescript": "catalog:",

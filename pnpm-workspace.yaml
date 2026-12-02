@@ -4,15 +4,15 @@ packages:
   - "infra"
 
 catalog:
-  "@webpresso/app-config": "0.5.1"
+  "@webpresso/app-config": "0.7.0"
   "@webpresso/forms": "^0.2.0"
   "@webpresso/runtime": "^1.2.0"
   "@types/node": ^22.19.21
-  "@stryker-mutator/core": ^9.6.1
-  "@stryker-mutator/vitest-runner": ^9.6.1
-  "@stryker-mutator/typescript-checker": ^9.6.1
+  "@stryker-mutator/core": ^10.1.1
+  "@stryker-mutator/vitest-runner": ^10.1.1
+  "@stryker-mutator/typescript-checker": ^10.1.1
   "typescript": ^7.0.2
-  "vitest": ^4.1.8
+  "vitest": ^5.1.2
 
 allowBuilds:
   better-sqlite3: true
@@ -24,6 +24,8 @@ allowBuilds:
 cleanupUnusedCatalogs: true
 
 minimumReleaseAgeExclude:
+  - "@webpresso/app-config"
+  - "@webpresso/app-core"
   - "@webpresso/forms"
 
 # Stryker core bare-imports `typescript` (undeclared) for its sandbox tsconfig
