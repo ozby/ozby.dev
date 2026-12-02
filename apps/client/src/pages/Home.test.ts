@@ -9,7 +9,7 @@ describe("Home", () => {
   it("renders builder-first product, growth, and systems positioning without shell cosplay or em-dashes", () => {
     const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Home)));
 
-    expect(html).toContain("Principal Engineer · Product, Growth &amp; Systems · Berlin");
+    expect(html).toContain("Independent Builder · Product, Growth &amp; Systems · Berlin");
     expect(html).not.toContain('class="hero-meta"');
     expect(html).toContain("From Geocities in 1999 to Agent Harnesses in 2026");
     expect(html).toContain(

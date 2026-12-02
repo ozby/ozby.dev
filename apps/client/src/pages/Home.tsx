@@ -23,7 +23,7 @@ const focusAreas = [
 const experience = [
   {
     year: "2024–now",
-    role: "Independent · Principal Engineer",
+    role: "Independent Builder",
     note: "Building Webpresso and partnering with early-stage AI and climate-tech startups across 0-to-1 products, LLM workflows, Temporal orchestration, and hybrid Kubernetes platforms.",
     current: true,
   },
@@ -72,7 +72,7 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">Principal Engineer · Product, Growth &amp; Systems · Berlin</p>
+        <p className="hero-kicker">Independent Builder · Product, Growth &amp; Systems · Berlin</p>
         <h1 className="hero-title">
           <span className="only-light">
             Özberk
