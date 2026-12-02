@@ -1,0 +1,37 @@
+# ozby-dev
+
+## 0.1.7
+
+### Patch Changes
+
+- 80b65d9: Route /health through the Worker via assets.run_worker_first so production returns JSON health responses instead of SPA HTML.
+
+## 0.1.6
+
+### Patch Changes
+
+- 7395164: Simplify site copy, remove contact and pet projects, and link webpresso.ai.
+
+## 0.1.5
+
+### Patch Changes
+
+- 364f7d9: Migrate Cloudflare Turnstile verification and contact form validation to @webpresso/forms.
+
+## 0.1.4
+
+### Patch Changes
+
+- 06c20f7: Add a click-to-zoom lightbox: project screenshots and post images open enlarged in a native modal dialog (Escape / backdrop / close to dismiss).
+
+## 0.1.3
+
+### Patch Changes
+
+- c180326: Emphasize developer experience and data-driven decisions (A/B testing, traffic experiments) in the home page copy.
+
+## 0.1.2
+
+### Patch Changes
+
+- 4d5c3fe: Reposition site copy for a hands-on Head of Engineering / CTO profile: rewritten hero, stats, career timeline, contact copy, and meta tags.

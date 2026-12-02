@@ -1,6 +1,6 @@
 {
   "name": "ozby-dev",
-  "version": "0.1.1",
+  "version": "0.1.7",
   "private": true,
   "files": [
     "LICENSE",
@@ -12,7 +12,7 @@
     "dev": "vp run --filter @ozby-dev/client build && vp run --filter @ozby-dev/workers dev",
     "build": "vp run --filter @ozby-dev/client build && vp run --filter @ozby-dev/workers build",
     "typecheck": "vp run --filter @ozby-dev/client check-types && vp run --filter @ozby-dev/workers check-types && vp run --filter @ozby-dev/infra check-types && wp typecheck",
-    "test": "vp run --filter @ozby-dev/client test && vp run --filter @ozby-dev/workers test && vp run --filter @ozby-dev/infra test && wp test --file test/ci-governance-contract.test.ts",
+    "test": "vp run --filter @ozby-dev/client test && vp run --filter @ozby-dev/workers test && vp run --filter @ozby-dev/infra test && vp exec vitest run --config vitest.config.ts test/ci-governance-contract.test.ts test/secrets-config-contract.test.ts",
     "lint": "wp lint",
     "qa": "wp lint && wp typecheck && vp run test",
     "prepare": "husky",
@@ -28,10 +28,10 @@
     "e2e": "wp e2e --config playwright.config.ts",
     "changeset": "changeset",
     "changeset:status": "changeset status",
-    "version": "changeset version && wp release-metadata sync",
-    "release:publish": "wp release-metadata prepare",
-    "postinstall": "wp setup && bun scripts/repair-agent-hooks.ts",
-    "setup:agent": "wp setup && bun scripts/repair-agent-hooks.ts"
+    "version": "changeset version && bun scripts/sync-release-metadata-version.ts",
+    "release:publish": "bun scripts/release-publish.ts",
+    "setup:agent": "wp setup",
+    "workflow-actions:check": "node scripts/check-workflow-action-pins.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.5",
@@ -43,7 +43,7 @@
     "@stryker-mutator/typescript-checker": "catalog:",
     "@stryker-mutator/vitest-runner": "catalog:",
     "@types/node": "catalog:",
-    "@webpresso/agent-config": "catalog:",
+    "@webpresso/app-config": "catalog:",
     "husky": "^9.1.7",
     "secretlint": "^9.3.4",
     "tsx": "^4.22.4",

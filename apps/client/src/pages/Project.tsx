@@ -1,10 +1,10 @@
-import { Link, useParams } from 'react-router-dom'
-import { projects } from '#projects'
-import { renderMarkdown } from '#lib/markdown'
+import { Link, useParams } from "react-router-dom";
+import { projects } from "#projects";
+import { renderMarkdown } from "#lib/markdown";
 
 export function Project() {
-  const { slug } = useParams<{ slug: string }>()
-  const project = projects.find((p) => p.slug === slug)
+  const { slug } = useParams<{ slug: string }>();
+  const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     return (
@@ -14,10 +14,11 @@ export function Project() {
           <Link to="/">← Home</Link>
         </p>
       </div>
-    )
+    );
   }
 
-  const whyHtml = renderMarkdown(project.why)
+  const whyHtml = renderMarkdown(project.why);
+  const urlLabel = new URL(project.url).hostname === "github.com" ? "GitHub" : "Website";
 
   return (
     <>
@@ -41,7 +42,7 @@ export function Project() {
             </a>
           )}
           <a href={project.url} className="btn" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
+            {urlLabel} ↗
           </a>
         </div>
 
@@ -68,10 +69,12 @@ export function Project() {
         </div>
       )}
 
-      <section>
-        <h2 className="why-heading">Why I built this</h2>
-        <div className="prose" dangerouslySetInnerHTML={{ __html: whyHtml }} />
-      </section>
+      {project.why.trim().length > 0 && (
+        <section>
+          <h2 className="why-heading">Overview</h2>
+          <div className="prose" dangerouslySetInnerHTML={{ __html: whyHtml }} />
+        </section>
+      )}
     </>
-  )
+  );
 }

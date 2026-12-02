@@ -1,115 +1,161 @@
-import { Link } from 'react-router-dom'
-import { posts } from '#lib/posts'
-import { projects } from '#projects'
+import { Link } from "react-router-dom";
+import { posts } from "#lib/posts";
+import { projects } from "#projects";
 
-const stats = [
-  { value: '25', label: 'years writing code', accent: true },
-  { value: '15M+', label: 'users @ ResearchGate' },
-  { value: '60k+', label: 'patients on Emilyn' },
-  { value: '#1', label: 'MS app, both stores' },
-]
+const focusAreas = [
+  {
+    title: "0-to-1 Product Engineering",
+    description:
+      "Taking early ideas to shipped product across web (React, TypeScript), mobile (iOS & Android), desktop, backend APIs, and AI/agent workflows.",
+  },
+  {
+    title: "Growth, Search & Experimentation",
+    description:
+      "A/B testing and traffic-experimentation frameworks, organic growth and conversion loops, search on Solr and Elasticsearch, and data/ML pipelines across Hadoop, Hive, Hue, Azkaban, Flink, and Temporal.",
+  },
+  {
+    title: "Cloud & Infrastructure",
+    description:
+      "AWS, GCP, Cloudflare, Kubernetes, and Terraform/Pulumi when the work calls for owning the platform underneath. Private networking on Tailscale and WireGuard, built around least-privilege access.",
+  },
+] as const;
 
-const career = [
-  { year: '2025', role: 'Contract — CTO & LLM', note: 'CTO (seed-stage), DevOps, product, LLM infra — AI-first companies', current: true },
-  { year: '2024', role: 'Career break', note: 'SE Asia & the Caribbean, Jan–Jul' },
-  { year: '2022', role: 'Head of Engineering · Mymee', note: 'post-acquisition, two multinational teams — through Dec 2023' },
-  { year: '2018', role: 'Founding engineer · Breakthrough Health', note: 'built Emilyn — #1 MS app, 60k+ patients, acquired 2022' },
-  { year: '2016', role: 'Senior Software Engineer · ResearchGate', note: 'Growth — 100% organic traffic increase in 2 years, 15M+ users, top-40 Alexa' },
-  { year: '2015', role: 'Founding engineer · SevenSenders', note: 'Berlin logistics scale-up — zero to MVP, first customers shipping in a month; 8 months' },
-  { year: '2013', role: 'GetYourGuide', note: 'hypergrowth — scale, chaos, extreme pace' },
-  { year: '2012', role: 'Rocket Internet · Plinga', note: 'Rocket Internet machine — cloned business, extreme pace' },
-  { year: '2009', role: 'MegaUpload', note: '~10% of global internet traffic at peak — hired after Load2all' },
-  { year: '2007', role: 'Load2all', note: 'mass file spreader to hosts like Rapidshare & MegaUpload', url: 'https://www.ghacks.net/2009/11/23/upload-files-to-multiple-file-hosting-services-with-load2all/' },
-  { year: '2005', role: 'plazmaweb.net', note: 'Linux, FreeBSD hosting + Counter-Strike servers', url: 'https://web.archive.org/web/20060901030903/http://www.plazmaweb.net/index.php' },
-  { year: '2003', role: 'e-muzzik.com', note: 'Turkish music portal — PHP, MySQL', url: 'https://web.archive.org/web/20031208192541/http://e-muzzik.com/' },
-  { year: '2001', role: 'Geocities, FrontPage', note: 'first pages, age 10' },
-]
+const experience = [
+  {
+    year: "2024–now",
+    role: "Independent · Principal Engineer",
+    note: "Building Webpresso and partnering with early-stage AI and climate-tech startups across 0-to-1 products, LLM workflows, Temporal orchestration, and hybrid Kubernetes platforms.",
+    current: true,
+  },
+  {
+    year: "2022–2023",
+    role: "Mymee",
+    note: "Merged two post-acquisition mobile products and their multinational and remote engineering teams into one unified iOS and Android product while staying hands-on in the codebase.",
+  },
+  {
+    year: "2018–2022",
+    role: "Breakthrough Health · Founding Engineer",
+    note: "Built Emilyn from scratch into the #1 multiple sclerosis app on iOS and Android, reaching 60k+ patients before acquisition by Mymee in 2022.",
+  },
+  {
+    year: "2016",
+    role: "ResearchGate · Senior Software Engineer",
+    note: "Built growth data and ML pipelines, A/B testing, and traffic-experimentation frameworks as organic traffic doubled in two years to 15M+ active users. Led YUI-to-React and Hadoop-to-Flink migrations.",
+  },
+  {
+    year: "2015",
+    role: "SevenSenders · Founding Engineer",
+    note: "First engineering hire. Built the AWS stack and shipment-tracking MVP from scratch, coordinating multiple freight forwarders and last-mile carriers to land the first customers.",
+  },
+  {
+    year: "2013",
+    role: "GetYourGuide · Software Engineer",
+    note: "Built the A/B testing framework from scratch, multi-language Elasticsearch, and search conversion improvements.",
+  },
+] as const;
+
+function SectionLabel({ title }: { readonly title: string }) {
+  return (
+    <div className="section-label">
+      <span className="only-light label-light">
+        {title}
+        <span className="slash">/</span>
+      </span>
+      <span className="only-dark label-dark">{title}</span>
+    </div>
+  );
+}
 
 export function Home() {
-  const recent = posts.slice(0, 3)
+  const recent = posts.slice(0, 3);
 
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">
-          <span className="only-dark">$ whoami</span>
-          <span className="only-light">Software engineer — est. 2001</span>
-        </p>
+        <p className="hero-kicker">Principal Engineer · Product, Growth &amp; Systems · Berlin</p>
         <h1 className="hero-title">
           <span className="only-light">
-            Özberk<br />Erçin<span className="accent">.</span>
+            Özberk
+            <br />
+            Erçin<span className="accent">.</span>
           </span>
           <span className="only-dark">
-            25 years of<br />shipping software<span className="cursor-block" />
+            Özberk Erçin<span className="accent">.</span>
           </span>
         </h1>
+        <p className="hero-tagline">From Geocities in 1999 to Agent Harnesses in 2026</p>
         <div className="hero-foot">
           <p className="hero-sub">
-            Founding engineer ×2, head of engineering, hypergrowth survivor. From Geocities at 10
-            to agent harnesses in 2026 — these days I build LLM infrastructure for early-stage AI
-            startups.
+            Builder and problem solver first. Frontend, mobile, or infrastructure engineer when
+            needed. Over 20+ years I have taken products from first commit to production, built
+            growth and experimentation systems for 15M+ users, and owned whatever layer of the stack
+            the problem called for.
           </p>
-          <span className="hero-meta">Berlin · Çanakkale</span>
         </div>
       </section>
 
-      <div className="stat-grid">
-        {stats.map((s) => (
-          <div key={s.label} className="stat-cell">
-            <div className={`stat-value${s.accent === true ? ' accent' : ''}`}>{s.value}</div>
-            <div className="stat-label">{s.label}</div>
-          </div>
-        ))}
-      </div>
-
       <section className="section-block">
-        <div className="section-label">
-          <span className="only-light label-light">Career<span className="slash">/</span></span>
-          <span className="only-dark label-dark">$ git log --career</span>
-        </div>
-        <div>
-          {career.map((entry) => (
-            <div key={entry.year} className="career-row">
-              <span className={`career-year${entry.current === true ? ' current' : ''}`}>{entry.year}</span>
-              {entry.url != null ? (
-                <a className="career-role career-role-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.role}</a>
-              ) : (
-                <span className="career-role">{entry.role}</span>
-              )}
-              <span className="career-note">{entry.note}</span>
+        <SectionLabel title="Focus" />
+        <div className="project-grid">
+          {focusAreas.map((area) => (
+            <div key={area.title} className="focus-card">
+              <div className="focus-title">{area.title}</div>
+              <p className="project-desc">{area.description}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="section-block">
-        <div className="section-label">
-          <span className="only-light label-light">Work<span className="slash">/</span></span>
-          <span className="only-dark label-dark">$ ls ~/projects</span>
-        </div>
-        <div className="project-grid">
-          {projects.map((project) => (
-            <Link key={project.slug} to={`/projects/${project.slug}`} className="project-card">
-              <div className="project-name">
-                <span className="only-dark">{project.name}/</span>
-                <span className="only-light">
-                  {project.name} <span className="arrow">↗</span>
-                </span>
-              </div>
-              <p className="project-desc">{project.summary}</p>
-            </Link>
+        <SectionLabel title="Building" />
+        {projects.map((project) => (
+          <a
+            key={project.slug}
+            href={project.url}
+            className="work-card"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="work-card-head">
+              <span className="project-name">{project.name}</span>
+              <span className="work-domain">
+                {new URL(project.url).hostname} <span className="arrow">↗</span>
+              </span>
+            </div>
+            <p className="project-desc">{project.summary}</p>
+            {project.tech.length > 0 && (
+              <ul className="tech-chips">
+                {project.tech.map((t) => (
+                  <li key={t} className="tech-chip">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </a>
+        ))}
+      </section>
+
+      <section className="section-block">
+        <SectionLabel title="Experience" />
+        <div>
+          {experience.map((entry) => (
+            <div key={`${entry.year}-${entry.role}`} className="career-row">
+              <span
+                className={`career-year${"current" in entry && entry.current ? " current" : ""}`}
+              >
+                {entry.year}
+              </span>
+              <span className="career-role">{entry.role}</span>
+              <span className="career-note">{entry.note}</span>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="section-block flush">
-        <div className="section-label">
-          <span className="only-light label-light">Writing<span className="slash">/</span></span>
-          <span className="only-dark label-dark">$ tail -f writing.log</span>
-        </div>
-        {recent.length === 0 ? (
-          <p className="empty-state">No posts yet — check back soon.</p>
-        ) : (
+      {recent.length > 0 && (
+        <section className="section-block">
+          <SectionLabel title="Writing" />
           <ul className="post-list">
             {recent.map((post) => (
               <li key={post.slug} className="post-item">
@@ -121,15 +167,29 @@ export function Home() {
                     {post.date}
                   </time>
                 </div>
-                {post.description !== undefined && post.description !== '' && (
+                {post.description !== undefined && post.description !== "" && (
                   <p className="post-description">{post.description}</p>
                 )}
               </li>
             ))}
           </ul>
-        )}
-        <p className="list-aside">more to follow. no promises on cadence.</p>
+        </section>
+      )}
+
+      <section className="section-block flush">
+        <p className="availability-note">
+          Available for hands-on principal/staff engineering, 0-to-1 product and AI builds, growth
+          systems, or technical advisory. Reach out on{" "}
+          <a href="https://linkedin.com/in/ozberk-ercin/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>{" "}
+          or see code on{" "}
+          <a href="https://github.com/ozby" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          .
+        </p>
       </section>
     </>
-  )
+  );
 }
