@@ -68,7 +68,7 @@ describe("ozby-dev CI governance contract", () => {
       scripts: Record<string, string>;
     };
     expect(pkg.scripts["setup:agent"]).toBe("wp setup");
-    expect(pkg.scripts.postinstall).toBeUndefined();
+    expect(pkg.scripts.postinstall).toBe(undefined);
   });
 
   it("skips heavy version-automation preview and security workflows on changeset release PRs", () => {
@@ -93,6 +93,6 @@ describe("ozby-dev CI governance contract", () => {
     expect(release).not.toContain("MERGE_QUEUE_ADMIN_TOKEN");
     expect(release).not.toContain("auto-merge-release-pr:");
     expect(release).not.toContain("secrets.RELEASE_AUTOMATION_TOKEN");
-    expect(() => readRepoFile(".webpresso/merge-queue.json")).toThrow();
+    expect(() => readRepoFile(".webpresso/merge-queue.json")).toThrow(/ENOENT|no such file/i);
   });
 });

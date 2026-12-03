@@ -12,7 +12,7 @@ import {
 import { canonicalPreviewLaneToDashed, resolvePreviewLane } from "./deploy-lanes.ts";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
-const reusableWorkflowSha = "2003ca953f336efb779165f748e1ad8408565428";
+const reusableWorkflowSha = "04ab217ab57b74e872a8ec4062bfdbd50f68e8b4";
 
 function readRepoFile(path: string): string {
   return readFileSync(join(repoRoot, path), "utf8");
@@ -70,13 +70,15 @@ describe("ozby-dev deploy contract", () => {
       '"required": ["CONTACT_TURNSTILE_SITE_KEY", "CONTACT_TURNSTILE_SECRET_KEY"]',
     );
     expect(() => readRepoFile("apps/workers/worker-configuration.d.ts")).not.toThrow();
-    expect(() => readRepoFile("wrangler.jsonc")).toThrow();
+    expect(() => readRepoFile("wrangler.jsonc")).toThrow(/ENOENT|no such file/i);
     expect(() => readRepoFile("infra/src/deploy/webpresso-deploy-adapter.ts")).not.toThrow();
-    expect(() => readRepoFile("scripts/webpresso-deploy-adapter.ts")).toThrow();
+    expect(() => readRepoFile("scripts/webpresso-deploy-adapter.ts")).toThrow(
+      /ENOENT|no such file/i,
+    );
     expect(() => readRepoFile("infra/src/deploy/deploy-preview.ts")).not.toThrow();
-    expect(() => readRepoFile("scripts/deploy-preview.ts")).toThrow();
+    expect(() => readRepoFile("scripts/deploy-preview.ts")).toThrow(/ENOENT|no such file/i);
     expect(() => readRepoFile("infra/src/deploy/deploy-production.ts")).not.toThrow();
-    expect(() => readRepoFile("scripts/deploy-production.ts")).toThrow();
+    expect(() => readRepoFile("scripts/deploy-production.ts")).toThrow(/ENOENT|no such file/i);
     expect(readRepoFile("infra/src/deploy/deploy-production.ts")).not.toContain(
       "../../../scripts/",
     );
@@ -92,15 +94,15 @@ describe("ozby-dev deploy contract", () => {
     expect(pkg.version).toMatch(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/);
     expect(pkg.scripts["deploy:dry-run"]).toBe("wp deploy --lane prd --dry-run");
     expect(pkg.scripts["deploy:preview"]).toBe("wp deploy --lane preview_main");
-    expect(pkg.scripts["deploy:production"]).toBeUndefined();
-    expect(pkg.scripts["deploy:production:wrangler"]).toBeUndefined();
+    expect(pkg.scripts["deploy:production"]).toBe(undefined);
+    expect(pkg.scripts["deploy:production:wrangler"]).toBe(undefined);
     expect(pkg.scripts["changeset"]).toBe("changeset");
     expect(pkg.scripts["changeset:status"]).toBe("changeset status");
     expect(pkg.scripts["version"]).toBe(
       "changeset version && bun scripts/sync-release-metadata-version.ts",
     );
     expect(pkg.scripts["release:publish"]).toBe("bun scripts/release-publish.ts");
-    expect(pkg.devDependencies?.["@changesets/cli"]).toBeDefined();
+    expect(typeof pkg.devDependencies?.["@changesets/cli"]).toBe("string");
     expect(() => readRepoFile(".changeset/config.json")).not.toThrow();
   });
 
@@ -125,7 +127,9 @@ describe("ozby-dev deploy contract", () => {
     };
 
     expect(pkg.devDependencies?.["@ozby-dev/infra"]).toBe(undefined);
-    expect(() => readRepoFile("infra/src/deploy/sync-webpresso-config.ts")).toThrow();
+    expect(() => readRepoFile("infra/src/deploy/sync-webpresso-config.ts")).toThrow(
+      /ENOENT|no such file/i,
+    );
   });
 
   it("builds preview dry-run and deploy plans through the local preview script", () => {
@@ -218,7 +222,9 @@ describe("ozby-dev deploy contract", () => {
 
   it("uses thin caller workflows pinned to the shared reusable workflow commits", () => {
     const previewWorkflow = readRepoFile(".github/workflows/deploy-preview.yml");
-    expect(() => readRepoFile(".github/workflows/deploy-production.yml")).toThrow();
+    expect(() => readRepoFile(".github/workflows/deploy-production.yml")).toThrow(
+      /ENOENT|no such file/i,
+    );
     const releaseWorkflow = readRepoFile(".github/workflows/release.yml");
 
     expect(previewWorkflow).toContain(
@@ -239,7 +245,7 @@ describe("ozby-dev deploy contract", () => {
     expect(previewWorkflow).not.toContain('export NODE_AUTH_TOKEN="${{ github.token }}"');
 
     expect(releaseWorkflow).toContain(
-      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@4e166b1106f74d9de3923c83ff691ae6ad822a8b",
+      `uses: webpresso/github-actions/.github/workflows/changesets-release.yml@${reusableWorkflowSha}`,
     );
     expect(releaseWorkflow).not.toContain("release-preflight:");
     expect(releaseWorkflow).not.toContain("Detect versionable release diff");
