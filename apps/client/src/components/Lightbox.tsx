@@ -32,17 +32,26 @@ export function Lightbox() {
 
   const close = () => dialogRef.current?.close();
 
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog === null) return;
+    function onBackdropClick(event: MouseEvent) {
+      // Clicks on the backdrop resolve to the <dialog> element itself; clicks
+      // on the image do not — so this closes only on backdrop/outside clicks.
+      if (event.target === dialog) dialog?.close();
+    }
+    dialog.addEventListener("click", onBackdropClick);
+    return () => {
+      dialog.removeEventListener("click", onBackdropClick);
+    };
+  }, []);
+
   return (
     <dialog
       ref={dialogRef}
       className="lightbox"
       aria-label="Enlarged image"
       onClose={() => setImage(null)}
-      onClick={(event) => {
-        // Clicks on the backdrop resolve to the <dialog> element itself; clicks
-        // on the image do not — so this closes only on backdrop/outside clicks.
-        if (event.target === dialogRef.current) close();
-      }}
     >
       {image !== null && (
         <figure className="lightbox-figure">

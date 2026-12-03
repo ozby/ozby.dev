@@ -2,22 +2,30 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import worker, { type WorkerEnv } from "./index";
 
-function createAssetsBinding(response: Response): WorkerEnv["ASSETS"] {
+function createAssetsBinding(
+  response: Response,
+  fetchFn = vi.fn<WorkerEnv["ASSETS"]["fetch"]>(async () => response),
+): WorkerEnv["ASSETS"] {
   return {
-    fetch: vi.fn(async () => response),
-    connect: vi.fn(() => {
+    fetch: fetchFn,
+    connect: vi.fn<WorkerEnv["ASSETS"]["connect"]>(() => {
       throw new Error("connect should not be called in these tests");
     }),
   };
 }
 
-function createEnv(): WorkerEnv & { readonly emailSend: ReturnType<typeof vi.fn> } {
-  const emailSend = vi.fn(async () => ({ messageId: "ok" }));
+function createEnv(): WorkerEnv & {
+  readonly assetsFetch: ReturnType<typeof vi.fn<WorkerEnv["ASSETS"]["fetch"]>>;
+  readonly emailSend: ReturnType<typeof vi.fn>;
+} {
+  const assetsFetch = vi.fn<WorkerEnv["ASSETS"]["fetch"]>(async () => new Response("asset"));
+  const emailSend = vi.fn<() => Promise<{ messageId: string }>>(async () => ({ messageId: "ok" }));
   return {
-    ASSETS: createAssetsBinding(new Response("asset")),
+    ASSETS: createAssetsBinding(new Response("asset"), assetsFetch),
     EMAIL: { send: emailSend },
     CONTACT_TURNSTILE_SITE_KEY: "turnstile-site",
     CONTACT_TURNSTILE_SECRET_KEY: "turnstile-secret",
+    assetsFetch,
     emailSend,
   };
 }
@@ -39,8 +47,9 @@ describe("worker", () => {
     vi.restoreAllMocks();
   });
   it("returns a no-store health response", async () => {
+    const assetsFetch = vi.fn<WorkerEnv["ASSETS"]["fetch"]>(async () => new Response("asset"));
     const env: WorkerEnv = {
-      ASSETS: createAssetsBinding(new Response("asset")),
+      ASSETS: createAssetsBinding(new Response("asset"), assetsFetch),
     };
 
     const response = await worker.fetch(new Request("https://ozby.dev/health"), env);
@@ -48,7 +57,7 @@ describe("worker", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     await expect(response.json()).resolves.toEqual({ ok: true, service: "ozby.dev" });
-    expect(env.ASSETS.fetch).not.toHaveBeenCalled();
+    expect(assetsFetch).not.toHaveBeenCalled();
   });
 
   it("returns the runtime contact config without caching", async () => {
@@ -59,28 +68,31 @@ describe("worker", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     await expect(response.json()).resolves.toEqual({ turnstileSiteKey: "turnstile-site" });
-    expect(env.ASSETS.fetch).not.toHaveBeenCalled();
+    expect(env.assetsFetch).not.toHaveBeenCalled();
   });
 
   it("delegates non-health requests to the assets binding", async () => {
     const assetResponse = new Response("<html>ok</html>", {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
+    const assetsFetch = vi.fn<WorkerEnv["ASSETS"]["fetch"]>(async () => assetResponse);
 
     const env: WorkerEnv = {
-      ASSETS: createAssetsBinding(assetResponse),
+      ASSETS: createAssetsBinding(assetResponse, assetsFetch),
     };
 
     const request = new Request("https://ozby.dev/projects");
     const response = await worker.fetch(request, env);
 
-    expect(env.ASSETS.fetch).toHaveBeenCalledWith(request);
+    expect(assetsFetch).toHaveBeenCalledWith(request);
     expect(response).toBe(assetResponse);
   });
 
   it("posts contact messages through Turnstile and Cloudflare Email", async () => {
     const env = createEnv();
-    const turnstileFetch = vi.fn(async () => new Response(JSON.stringify({ success: true })));
+    const turnstileFetch = vi.fn<typeof fetch>(
+      async () => new Response(JSON.stringify({ success: true })),
+    );
     vi.stubGlobal("fetch", turnstileFetch);
 
     const response = await worker.fetch(
@@ -112,7 +124,9 @@ describe("worker", () => {
 
   it("redirects invalid contact submissions without captcha or email", async () => {
     const env = createEnv();
-    const turnstileFetch = vi.fn(async () => new Response(JSON.stringify({ success: true })));
+    const turnstileFetch = vi.fn<typeof fetch>(
+      async () => new Response(JSON.stringify({ success: true })),
+    );
     vi.stubGlobal("fetch", turnstileFetch);
 
     const response = await worker.fetch(
@@ -135,7 +149,7 @@ describe("worker", () => {
     env.emailSend.mockRejectedValueOnce(new Error("internal failed"));
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => new Response(JSON.stringify({ success: true }))),
+      vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ success: true }))),
     );
 
     const response = await worker.fetch(
@@ -159,7 +173,7 @@ describe("worker", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => new Response(JSON.stringify({ success: true }))),
+      vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ success: true }))),
     );
 
     const response = await worker.fetch(

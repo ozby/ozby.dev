@@ -39,7 +39,9 @@ describe("destroyPreviewWorker", () => {
   ];
 
   it("runs the delete and returns cleanly on success", () => {
-    const run = vi.fn(() => ({
+    const run = vi.fn<
+      (cmd: string, cmdArgs: readonly string[]) => { status: number; output: string }
+    >(() => ({
       status: 0,
       output: "Successfully deleted ozby-dev-preview-pr-50\n",
     }));
@@ -48,13 +50,17 @@ describe("destroyPreviewWorker", () => {
   });
 
   it("treats an already-absent Worker as a successful no-op", () => {
-    const run = vi.fn(() => ({ status: 1, output: WORKER_NOT_FOUND_OUTPUT }));
+    const run = vi.fn<
+      (cmd: string, cmdArgs: readonly string[]) => { status: number; output: string }
+    >(() => ({ status: 1, output: WORKER_NOT_FOUND_OUTPUT }));
     expect(() => destroyPreviewWorker(run, command, args)).not.toThrow();
     expect(run).toHaveBeenCalledOnce();
   });
 
   it("still fails loudly on a real (non-not-found) delete error", () => {
-    const run = vi.fn(() => ({ status: 1, output: AUTH_ERROR_OUTPUT }));
+    const run = vi.fn<
+      (cmd: string, cmdArgs: readonly string[]) => { status: number; output: string }
+    >(() => ({ status: 1, output: AUTH_ERROR_OUTPUT }));
     expect(() => destroyPreviewWorker(run, command, args)).toThrow(/status 1/);
     expect(() => destroyPreviewWorker(run, command, args)).toThrow(/Authentication error/);
   });
