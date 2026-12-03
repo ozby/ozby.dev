@@ -239,7 +239,7 @@ describe("ozby-dev deploy contract", () => {
     expect(previewWorkflow).not.toContain('export NODE_AUTH_TOKEN="${{ github.token }}"');
 
     expect(releaseWorkflow).toContain(
-      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2156940d104951bc670dd7ead271166b820503a5",
+      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@4e166b1106f74d9de3923c83ff691ae6ad822a8b",
     );
     expect(releaseWorkflow).not.toContain("release-preflight:");
     expect(releaseWorkflow).not.toContain("Detect versionable release diff");
