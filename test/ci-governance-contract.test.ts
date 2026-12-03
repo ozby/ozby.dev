@@ -79,26 +79,20 @@ describe("ozby-dev CI governance contract", () => {
     expect(security).toContain("github.event.pull_request.head.ref != 'changeset-release/main'");
   });
 
-  it("hands off Version Packages PRs via GitHub App token and Webpresso Merge Queue without auto-merge PATs", () => {
+  it("hands off Version Packages PRs via zero-secret OIDC and Webpresso Merge Queue without auto-merge PATs or repo config", () => {
     const release = readRepoFile(".github/workflows/release.yml");
 
     expect(release).not.toContain("workflow_dispatch:");
     expect(release).toContain("cancel-in-progress: false");
     expect(release).toContain(
-      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@dc1c6dffb15480eca28846bf27370105d345511f",
+      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2156940d104951bc670dd7ead271166b820503a5",
     );
-    expect(release).toContain("github_app_id: ${{ vars.MERGE_QUEUE_GH_APP_ID }}");
     expect(release).toContain('merge_queue_url: "https://merge-queue.webpresso.ai"');
-    expect(release).toContain("github_app_private_key: ${{ secrets.MERGE_QUEUE_GH_APP_PRIVATE_KEY }}");
-    expect(release).toContain("merge_queue_token: ${{ secrets.MERGE_QUEUE_ADMIN_TOKEN }}");
+    expect(release).not.toContain("MERGE_QUEUE_GH_APP_ID");
+    expect(release).not.toContain("MERGE_QUEUE_GH_APP_PRIVATE_KEY");
+    expect(release).not.toContain("MERGE_QUEUE_ADMIN_TOKEN");
     expect(release).not.toContain("auto-merge-release-pr:");
     expect(release).not.toContain("secrets.RELEASE_AUTOMATION_TOKEN");
-
-    const mq = JSON.parse(readRepoFile(".webpresso/merge-queue.json")) as {
-      repoId: number;
-      requiredChecks: string[];
-    };
-    expect(mq.repoId).toBe(1256929933);
-    expect(mq.requiredChecks).toEqual(["wp-check"]);
+    expect(() => readRepoFile(".webpresso/merge-queue.json")).toThrow();
   });
 });
