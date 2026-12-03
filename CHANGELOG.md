@@ -1,5 +1,11 @@
 # ozby-dev
 
+## 0.1.11
+
+### Patch Changes
+
+- 3d7c192: Verify zero-secret OIDC Changesets release handoff via Webpresso Merge Queue.
+
 ## 0.1.10
 
 ### Patch Changes
