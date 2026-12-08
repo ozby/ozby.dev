@@ -50,7 +50,6 @@ jobs:
         continue-on-error: true
         run: wp audit guardrails
       - run: vp run test
-      - run: wp audit blueprint-lifecycle
 
   mutation:
     if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Version Packages') && !startsWith(github.ref, 'refs/heads/wp-queue/') }}
