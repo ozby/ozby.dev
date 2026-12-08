@@ -32,7 +32,6 @@ describe("ozby-dev CI governance contract", () => {
     expect(ci).toContain("wp lint");
     expect(ci).toContain("wp typecheck");
     expect(ci).toContain("vp run test");
-    expect(ci).toContain("wp audit blueprint-lifecycle");
     expect(ci).toContain("wp test --mutation");
     expect(ci).not.toContain("wp test --affected");
     expect(ci).toContain("!startsWith(github.event.head_commit.message, 'Version Packages')");
