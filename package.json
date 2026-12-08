@@ -19,7 +19,6 @@
     "verify:secrets": "wp audit no-dev-vars && wp audit secret-provider-quarantine && wp audit secrets-config && wp secrets doctor --profile preview --json",
     "verify:deploy-contract": "wp audit cloudflare-deploy-contract",
     "test:mutation": "wp test --mutation",
-    "blueprints:check": "wp audit blueprint-lifecycle",
     "deploy:dry-run": "wp deploy --lane prd --dry-run",
     "deploy:preview": "wp deploy --lane preview_main",
     "verify:paths": "wp audit absolute-path-policy --root .",
