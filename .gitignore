@@ -13,7 +13,6 @@ credentials.json
 # Generated quarantine/dev-vars helper scripts may be materialized by setup in
 # some environments but must never be committed.
 .agent
-.agents
 .omx
 .omc
 .DS_Store
@@ -107,13 +106,15 @@ e2e/fixtures/smoke.html
 .runtime/
 .opencode/
 .codex/
-.grok/
+.antigravity/
+.gemini/
 _worktrees/
-.webpresso/hooks-manifest.json
-.webpresso/converged.json
+.webpresso/*
+!.webpresso/secrets.config.json
 .claude/settings.json
 .claude/settings.local.json
 .claude/agents/
+.claude/commands/
 .claude/hooks/
 .claude/rules/
 .claude/skills/
@@ -125,8 +126,6 @@ _worktrees/
 .agent/.merged.provenance.json
 .agent/.compile-manifest.json
 .agent/.rotation-log.jsonl
-.agent/.blueprints.lock
-.agent/.blueprints.snapshot.sql
 .agent/.tail-hint-history.jsonl
 # `wp compile` derives .rulesync/ from the canonical agent sources and replaces
 # it wholesale on every run, so it is a build artifact rather than the
@@ -134,6 +133,12 @@ _worktrees/
 # its staging area, normally renamed away but left behind by an interrupt.
 .rulesync/
 .rulesync.tmp-*
+# Atomic tracked-file rewrites use same-directory siblings so rename stays on
+# one filesystem. SIGKILL can prevent their best-effort cleanup.
+.*.wp-write-*-*.tmp
+# Agent command dumps at repo root (not product atomic path.tmp-<pid> staging).
+# Prefer $TMPDIR/webpresso/scratch/ so dirty-primary / merge-cleanup stay clean.
+.tmp-*
 # Stryker writes these mutation-test artifacts beside consumer source trees.
 .stryker-tmp/
 reports/mutation/
