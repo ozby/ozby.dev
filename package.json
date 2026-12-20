@@ -27,7 +27,8 @@
   "type": "module",
   "scripts": {
     "dev": "vp run --filter @ozby-dev/client build && vp run --filter @ozby-dev/workers dev",
-    "build": "vp run --filter @ozby-dev/client build && vp run --filter @ozby-dev/workers build",
+    "build": "vp run --filter @ozby-dev/workers build",
+    "build:review": "vp run --filter @ozby-dev/client build",
     "typecheck": "vp run --filter @ozby-dev/client check-types && vp run --filter @ozby-dev/workers check-types && vp run --filter @ozby-dev/infra check-types && wp typecheck",
     "test": "vp run --filter @ozby-dev/client test && vp run --filter @ozby-dev/workers test && vp run --filter @ozby-dev/infra test && wp test --files test/ci-governance-contract.test.ts test/secrets-config-contract.test.ts",
     "lint": "wp lint",
