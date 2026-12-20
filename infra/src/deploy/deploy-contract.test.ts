@@ -12,7 +12,7 @@ import {
 import { canonicalPreviewLaneToDashed, resolvePreviewLane } from "./deploy-lanes.ts";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
-const reusableWorkflowSha = "2de1dae83d418c14741b430ae37523629032ce1d";
+const reusableWorkflowSha = "2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b";
 
 function readRepoFile(path: string): string {
   return readFileSync(join(repoRoot, path), "utf8");

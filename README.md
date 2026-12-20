@@ -45,8 +45,8 @@ Edit `apps/client/src/projects.ts` and add an entry to the array:
 
 ## Development
 
-This repo follows `wp` > `vp` > `pnpm`: use `wp` for project operations,
-`vp` when `wp` has no equivalent, and raw `pnpm` only as the final fallback.
+Use `wp` for project operations, `vp` when `wp` has no equivalent, and
+Bun 1.4.4 for package management when neither command covers the operation.
 
 ```bash
 vp install
