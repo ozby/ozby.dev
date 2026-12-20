@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,6 +12,7 @@ import {
   getConflictingCustomDomainCnameRecords,
 } from "./custom-domain-preflight.ts";
 import { canonicalPreviewLaneToDashed, resolvePreviewLane } from "./deploy-lanes.ts";
+import { workerWranglerArgs } from "./deploy-runner.ts";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const reusableWorkflowSha = "2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b";
@@ -19,6 +22,16 @@ function readRepoFile(path: string): string {
 }
 
 describe("ozby-dev deploy contract", () => {
+  it("runs the Workers workspace Wrangler binary through Bun", () => {
+    const requireWorker = createRequire(join(repoRoot, "apps", "workers", "package.json"));
+    const { version } = requireWorker("wrangler/package.json") as { version: string };
+    const output = execFileSync("bun", workerWranglerArgs(repoRoot, "--version"), {
+      cwd: join(repoRoot, "infra"),
+      encoding: "utf8",
+    });
+    expect(output.trim()).toBe(version);
+  });
+
   it("declares preview_main / preview_pr / prd Cloudflare lane metadata", async () => {
     const { default: webpressoConfig } = await import("../../../webpresso.config.ts");
     const cloudflare = webpressoConfig.deploy.cloudflare;

@@ -44,6 +44,7 @@ jobs:
         with:
           bun-version: "1.4.4"
       - run: vp install --frozen-lockfile --ignore-scripts
+      - run: bun audit --audit-level=low
       - run: wp audit hook-vendor-drift
       - run: wp audit harness-surfaces
       - run: wp audit architecture-drift --root .
