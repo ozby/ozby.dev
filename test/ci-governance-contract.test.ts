@@ -84,7 +84,7 @@ describe("ozby-dev CI governance contract", () => {
     expect(release).not.toContain("workflow_dispatch:");
     expect(release).toContain("cancel-in-progress: false");
     expect(release).toContain(
-      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@30366624733edb404e3ad364f70723a0dcc27af2",
+      "uses: webpresso/github-actions/.github/workflows/changesets-release.yml@2de1dae83d418c14741b430ae37523629032ce1d",
     );
     expect(release).toContain('merge_queue_url: "https://merge-queue.webpresso.ai"');
     expect(release).not.toContain("MERGE_QUEUE_GH_APP_ID");
