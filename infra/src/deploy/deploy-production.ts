@@ -64,7 +64,7 @@ function run(command: string, commandArgs: string[], env: NodeJS.ProcessEnv = pr
 }
 
 function runWorkersWrangler(wranglerArgs: string[], env: NodeJS.ProcessEnv = process.env) {
-  run("pnpm", ["--dir", "apps/workers", "exec", "wrangler", ...wranglerArgs], env);
+  run("bun", ["--cwd", "apps/workers", "run", "wrangler", ...wranglerArgs], env);
 }
 
 function waitForHttp(url: string, attempts: number, delaySeconds: number): void {
@@ -166,11 +166,11 @@ export function main(): void {
 
   if (!skipBuild) {
     console.log("\n▶ Building ozby.dev…\n");
-    run("pnpm", ["--filter", "@ozby-dev/workers", "run", "build"]);
+    run("bun", ["run", "--filter", "@ozby-dev/workers", "build"]);
   }
 
   console.log("\n▶ Verifying deploy contract…\n");
-  run("pnpm", ["run", "verify:deploy-contract"]);
+  run("bun", ["run", "verify:deploy-contract"]);
 
   if (dryRun) {
     console.log("\n▶ Validating Wrangler deploy (dry-run, no secrets)…\n");
@@ -189,10 +189,10 @@ export function main(): void {
   const wranglerSecrets = resolveRequiredWranglerSecrets(process.env);
   const wranglerSecretsPath = writeWranglerSecretsFile(wranglerSecrets);
   try {
-    run("pnpm", [
-      "--dir",
+    run("bun", [
+      "--cwd",
       "apps/workers",
-      "exec",
+      "run",
       "wrangler",
       "deploy",
       "--config",

@@ -59,7 +59,7 @@ function run(command: string, commandArgs: string[], env: NodeJS.ProcessEnv = pr
 }
 
 function runWorkersWrangler(wranglerArgs: string[], env: NodeJS.ProcessEnv = process.env) {
-  run("pnpm", ["--dir", "apps/workers", "exec", "wrangler", ...wranglerArgs], env);
+  run("bun", ["--cwd", "apps/workers", "run", "wrangler", ...wranglerArgs], env);
 }
 
 // Capture combined output (instead of streaming) so the destroy path can tell an
@@ -129,10 +129,10 @@ async function runDnsPreflight(): Promise<void> {
 
 if (destroy) {
   console.log(`\n▶ Destroying preview Worker ${lane.workerName}\n`);
-  destroyPreviewWorker(captureRun, "pnpm", [
-    "--dir",
+  destroyPreviewWorker(captureRun, "bun", [
+    "--cwd",
     "apps/workers",
-    "exec",
+    "run",
     "wrangler",
     "delete",
     "--name",
@@ -143,7 +143,7 @@ if (destroy) {
 
 if (!skipBuild) {
   console.log(`\n▶ Building ${lane.hostname} preview assets…\n`);
-  run("pnpm", ["--filter", "@ozby-dev/client", "run", "build"]);
+  run("bun", ["run", "--filter", "@ozby-dev/client", "build"]);
 }
 
 const previewConfigPath = writePreviewConfig();
@@ -159,10 +159,10 @@ try {
   await runDnsPreflight();
 
   console.log(`\n▶ Deploying preview Worker ${lane.workerName}\n`);
-  runSecretScoped("pnpm", [
-    "--dir",
+  runSecretScoped("bun", [
+    "--cwd",
     "apps/workers",
-    "exec",
+    "run",
     "wrangler",
     "deploy",
     "--config",

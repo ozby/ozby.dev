@@ -56,8 +56,11 @@ describe("ozby-dev deploy contract", () => {
   });
 
   it("keeps the canonical split workspace topology and infra-owned deploy surface", () => {
-    expect(readRepoFile("pnpm-workspace.yaml")).toContain('"apps/*"');
-    expect(readRepoFile("pnpm-workspace.yaml")).toContain('"infra"');
+    const pkg = JSON.parse(readRepoFile("package.json")) as {
+      workspaces?: { packages?: string[] };
+    };
+    expect(pkg.workspaces?.packages).toContain("apps/*");
+    expect(pkg.workspaces?.packages).toContain("infra");
     expect(() => readRepoFile("apps/client/package.json")).not.toThrow();
     expect(() => readRepoFile("apps/workers/package.json")).not.toThrow();
     expect(() => readRepoFile("infra/package.json")).not.toThrow();
@@ -106,19 +109,17 @@ describe("ozby-dev deploy contract", () => {
     expect(() => readRepoFile(".changeset/config.json")).not.toThrow();
   });
 
-  it("uses pnpm-backed workspace builds inside infra deploy entrypoints", () => {
+  it("uses bun-backed workspace builds inside infra deploy entrypoints", () => {
     const productionDeploy = readRepoFile("infra/src/deploy/deploy-production.ts");
     const previewDeploy = readRepoFile("infra/src/deploy/deploy-preview.ts");
 
     expect(productionDeploy).not.toContain('run("vp"');
     expect(previewDeploy).not.toContain('run("vp"');
-    expect(productionDeploy).not.toContain('run("pnpm", ["run", "build"])');
+    expect(productionDeploy).not.toContain('run("bun", ["run", "build"])');
     expect(productionDeploy).toContain(
-      'run("pnpm", ["--filter", "@ozby-dev/workers", "run", "build"])',
+      'run("bun", ["run", "--filter", "@ozby-dev/workers", "build"])',
     );
-    expect(previewDeploy).toContain(
-      'run("pnpm", ["--filter", "@ozby-dev/client", "run", "build"])',
-    );
+    expect(previewDeploy).toContain('run("bun", ["run", "--filter", "@ozby-dev/client", "build"])');
   });
 
   it("consumes infra deploy helpers through the infra package surface instead of a root alias", () => {

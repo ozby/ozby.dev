@@ -27,11 +27,11 @@ describe("isWorkerAlreadyAbsent", () => {
 });
 
 describe("destroyPreviewWorker", () => {
-  const command = "pnpm";
+  const command = "bun";
   const args = [
-    "--dir",
+    "--cwd",
     "apps/workers",
-    "exec",
+    "run",
     "wrangler",
     "delete",
     "--name",

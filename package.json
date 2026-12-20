@@ -2,6 +2,23 @@
   "name": "ozby-dev",
   "version": "0.1.11",
   "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "infra"
+    ],
+    "catalog": {
+      "@webpresso/app-config": "0.7.0",
+      "@webpresso/forms": "^0.2.0",
+      "@webpresso/runtime": "^1.2.0",
+      "@types/node": "^22.19.21",
+      "@stryker-mutator/core": "^10.1.1",
+      "@stryker-mutator/vitest-runner": "^10.1.1",
+      "@stryker-mutator/typescript-checker": "^10.1.1",
+      "typescript": "^7.0.2",
+      "vitest": "^5.1.2"
+    }
+  },
   "files": [
     "LICENSE",
     "THIRD-PARTY-NOTICES.md",
@@ -50,8 +67,35 @@
     "vite-plus": "^1.8.0",
     "vitest": "catalog:"
   },
+  "overrides": {
+    "baseline-browser-mapping": "^2.11.0",
+    "brace-expansion": "^5.0.12",
+    "browserslist": "^4.28.7",
+    "cross-spawn": "^7.1.0",
+    "fast-uri": "^3.1.9",
+    "js-yaml": ">=4.3.2 <5.0.0",
+    "minimatch": "^11.0.10",
+    "qs": "^6.16.1",
+    "react-router": "^7.18.5",
+    "semver": "^7.8.6",
+    "ws": "^8.23.0"
+  },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@11.1.1"
+  "packageManager": "bun@1.4.4",
+  "packageExtensions": {
+    "@stryker-mutator/core@*": {
+      "dependencies": {
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+      }
+    }
+  },
+  "trustedDependencies": [
+    "better-sqlite3",
+    "esbuild",
+    "sharp",
+    "tldjs",
+    "workerd"
+  ]
 }
