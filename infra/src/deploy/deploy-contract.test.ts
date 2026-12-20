@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,15 +12,26 @@ import {
   getConflictingCustomDomainCnameRecords,
 } from "./custom-domain-preflight.ts";
 import { canonicalPreviewLaneToDashed, resolvePreviewLane } from "./deploy-lanes.ts";
+import { workerWranglerArgs } from "./deploy-runner.ts";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
-const reusableWorkflowSha = "2de1dae83d418c14741b430ae37523629032ce1d";
+const reusableWorkflowSha = "2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b";
 
 function readRepoFile(path: string): string {
   return readFileSync(join(repoRoot, path), "utf8");
 }
 
 describe("ozby-dev deploy contract", () => {
+  it("runs the Workers workspace Wrangler binary through Bun", () => {
+    const requireWorker = createRequire(join(repoRoot, "apps", "workers", "package.json"));
+    const { version } = requireWorker("wrangler/package.json") as { version: string };
+    const output = execFileSync("bun", workerWranglerArgs(repoRoot, "--version"), {
+      cwd: join(repoRoot, "infra"),
+      encoding: "utf8",
+    });
+    expect(output.trim()).toBe(version);
+  });
+
   it("declares preview_main / preview_pr / prd Cloudflare lane metadata", async () => {
     const { default: webpressoConfig } = await import("../../../webpresso.config.ts");
     const cloudflare = webpressoConfig.deploy.cloudflare;
@@ -56,8 +69,11 @@ describe("ozby-dev deploy contract", () => {
   });
 
   it("keeps the canonical split workspace topology and infra-owned deploy surface", () => {
-    expect(readRepoFile("pnpm-workspace.yaml")).toContain('"apps/*"');
-    expect(readRepoFile("pnpm-workspace.yaml")).toContain('"infra"');
+    const pkg = JSON.parse(readRepoFile("package.json")) as {
+      workspaces?: { packages?: string[] };
+    };
+    expect(pkg.workspaces?.packages).toContain("apps/*");
+    expect(pkg.workspaces?.packages).toContain("infra");
     expect(() => readRepoFile("apps/client/package.json")).not.toThrow();
     expect(() => readRepoFile("apps/workers/package.json")).not.toThrow();
     expect(() => readRepoFile("infra/package.json")).not.toThrow();
@@ -106,19 +122,17 @@ describe("ozby-dev deploy contract", () => {
     expect(() => readRepoFile(".changeset/config.json")).not.toThrow();
   });
 
-  it("uses pnpm-backed workspace builds inside infra deploy entrypoints", () => {
+  it("uses bun-backed workspace builds inside infra deploy entrypoints", () => {
     const productionDeploy = readRepoFile("infra/src/deploy/deploy-production.ts");
     const previewDeploy = readRepoFile("infra/src/deploy/deploy-preview.ts");
 
     expect(productionDeploy).not.toContain('run("vp"');
     expect(previewDeploy).not.toContain('run("vp"');
-    expect(productionDeploy).not.toContain('run("pnpm", ["run", "build"])');
+    expect(productionDeploy).not.toContain('run("bun", ["run", "build"])');
     expect(productionDeploy).toContain(
-      'run("pnpm", ["--filter", "@ozby-dev/workers", "run", "build"])',
+      'run("bun", ["run", "--filter", "@ozby-dev/workers", "build"])',
     );
-    expect(previewDeploy).toContain(
-      'run("pnpm", ["--filter", "@ozby-dev/client", "run", "build"])',
-    );
+    expect(previewDeploy).toContain('run("bun", ["run", "--filter", "@ozby-dev/client", "build"])');
   });
 
   it("consumes infra deploy helpers through the infra package surface instead of a root alias", () => {

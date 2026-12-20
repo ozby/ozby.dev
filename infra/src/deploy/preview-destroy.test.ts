@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { findRepoRoot, workerWranglerArgs } from "./deploy-runner.ts";
 import { destroyPreviewWorker, isWorkerAlreadyAbsent } from "./preview-destroy.ts";
 
 // Real wrangler v4 renders a missing-Worker delete as an unguarded Cloudflare
@@ -27,16 +28,13 @@ describe("isWorkerAlreadyAbsent", () => {
 });
 
 describe("destroyPreviewWorker", () => {
-  const command = "pnpm";
-  const args = [
-    "--dir",
-    "apps/workers",
-    "exec",
-    "wrangler",
+  const command = "bun";
+  const args = workerWranglerArgs(
+    findRepoRoot(import.meta.dirname),
     "delete",
     "--name",
     "ozby-dev-preview-pr-50",
-  ];
+  );
 
   it("runs the delete and returns cleanly on success", () => {
     const run = vi.fn<

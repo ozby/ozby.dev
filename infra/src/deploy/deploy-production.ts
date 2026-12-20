@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseSecretsConfigMetadata, type SecretsConfigMetadata } from "./secrets-policy.ts";
 import { runtimeSecretsConfigPath } from "./git-paths.ts";
-import { buildChildEnv, findRepoRoot } from "./deploy-runner.ts";
+import { buildChildEnv, findRepoRoot, workerWranglerArgs } from "./deploy-runner.ts";
 
 const ROOT = findRepoRoot(process.cwd());
 const PRODUCTION_URL = "https://ozby.dev";
@@ -52,6 +52,7 @@ export function readSecretsConfig(root: string): SecretsConfigMetadata {
 function run(command: string, commandArgs: string[], env: NodeJS.ProcessEnv = process.env) {
   const result = spawnSync(command, commandArgs, {
     stdio: "inherit",
+    cwd: ROOT,
     env: buildChildEnv(ROOT, env),
     shell: false,
   });
@@ -61,10 +62,6 @@ function run(command: string, commandArgs: string[], env: NodeJS.ProcessEnv = pr
       `"${[command, ...commandArgs].join(" ")}" exited with status ${result.status ?? 1}`,
     );
   }
-}
-
-function runWorkersWrangler(wranglerArgs: string[], env: NodeJS.ProcessEnv = process.env) {
-  run("pnpm", ["--dir", "apps/workers", "exec", "wrangler", ...wranglerArgs], env);
 }
 
 function waitForHttp(url: string, attempts: number, delaySeconds: number): void {
@@ -166,15 +163,16 @@ export function main(): void {
 
   if (!skipBuild) {
     console.log("\n▶ Building ozby.dev…\n");
-    run("pnpm", ["--filter", "@ozby-dev/workers", "run", "build"]);
+    run("bun", ["run", "--filter", "@ozby-dev/workers", "build"]);
   }
 
   console.log("\n▶ Verifying deploy contract…\n");
-  run("pnpm", ["run", "verify:deploy-contract"]);
+  run("bun", ["run", "verify:deploy-contract"]);
 
+  const command = workerWranglerArgs(ROOT, "deploy", "--config", "wrangler.jsonc");
   if (dryRun) {
     console.log("\n▶ Validating Wrangler deploy (dry-run, no secrets)…\n");
-    runWorkersWrangler(["deploy", "--config", "wrangler.jsonc", "--dry-run"]);
+    run("bun", [...command, "--dry-run"]);
     console.log("\n✅ Dry-run deploy contract validated.\n");
     process.exit(0);
   }
@@ -189,17 +187,7 @@ export function main(): void {
   const wranglerSecrets = resolveRequiredWranglerSecrets(process.env);
   const wranglerSecretsPath = writeWranglerSecretsFile(wranglerSecrets);
   try {
-    run("pnpm", [
-      "--dir",
-      "apps/workers",
-      "exec",
-      "wrangler",
-      "deploy",
-      "--config",
-      "wrangler.jsonc",
-      "--secrets-file",
-      wranglerSecretsPath,
-    ]);
+    run("bun", [...command, "--secrets-file", wranglerSecretsPath]);
   } finally {
     rmSync(path.dirname(wranglerSecretsPath), { recursive: true, force: true });
   }

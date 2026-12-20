@@ -4,7 +4,7 @@ import path, { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 import { assertNoConflictingCustomDomainCname } from "./custom-domain-preflight.ts";
-import { findRepoRoot } from "./deploy-runner.ts";
+import { findRepoRoot, workerWranglerArgs } from "./deploy-runner.ts";
 import { resolvePreviewLane } from "./deploy-lanes.ts";
 import { destroyPreviewWorker, type PreviewCommandResult } from "./preview-destroy.ts";
 
@@ -58,10 +58,6 @@ function run(command: string, commandArgs: string[], env: NodeJS.ProcessEnv = pr
   }
 }
 
-function runWorkersWrangler(wranglerArgs: string[], env: NodeJS.ProcessEnv = process.env) {
-  run("pnpm", ["--dir", "apps/workers", "exec", "wrangler", ...wranglerArgs], env);
-}
-
 // Capture combined output (instead of streaming) so the destroy path can tell an
 // already-absent Worker apart from a real failure, while still echoing to CI logs.
 function captureRun(command: string, commandArgs: readonly string[]): PreviewCommandResult {
@@ -75,10 +71,6 @@ function captureRun(command: string, commandArgs: readonly string[]): PreviewCom
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
   if (output) process.stdout.write(output);
   return { status: result.status, output };
-}
-
-function runSecretScoped(command: string, commandArgs: string[]) {
-  run(command, commandArgs);
 }
 
 function loadPreviewCredentials(): {
@@ -129,47 +121,32 @@ async function runDnsPreflight(): Promise<void> {
 
 if (destroy) {
   console.log(`\n▶ Destroying preview Worker ${lane.workerName}\n`);
-  destroyPreviewWorker(captureRun, "pnpm", [
-    "--dir",
-    "apps/workers",
-    "exec",
-    "wrangler",
-    "delete",
-    "--name",
-    lane.workerName,
-  ]);
+  destroyPreviewWorker(
+    captureRun,
+    "bun",
+    workerWranglerArgs(repoRoot, "delete", "--name", lane.workerName),
+  );
   process.exit(0);
 }
 
 if (!skipBuild) {
   console.log(`\n▶ Building ${lane.hostname} preview assets…\n`);
-  run("pnpm", ["--filter", "@ozby-dev/client", "run", "build"]);
+  run("bun", ["run", "--filter", "@ozby-dev/client", "build"]);
 }
 
 const previewConfigPath = writePreviewConfig();
 try {
   if (dryRun) {
     console.log(`\n▶ Validating preview lane ${lane.lane} without publishing\n`);
-    runWorkersWrangler(["deploy", "--config", previewConfigPath, "--dry-run"]);
-    console.log(`\n✅ Preview dry-run validated: ${lane.url}\n`);
-    process.exit(0);
+  } else {
+    console.log(`\n▶ Checking for conflicting custom-domain CNAMEs on ${lane.hostname}\n`);
+    await runDnsPreflight();
+    console.log(`\n▶ Deploying preview Worker ${lane.workerName}\n`);
   }
-
-  console.log(`\n▶ Checking for conflicting custom-domain CNAMEs on ${lane.hostname}\n`);
-  await runDnsPreflight();
-
-  console.log(`\n▶ Deploying preview Worker ${lane.workerName}\n`);
-  runSecretScoped("pnpm", [
-    "--dir",
-    "apps/workers",
-    "exec",
-    "wrangler",
-    "deploy",
-    "--config",
-    previewConfigPath,
-  ]);
-
-  console.log(`\n✅ Preview deployed: ${lane.url}\n`);
+  const command = workerWranglerArgs(repoRoot, "deploy", "--config", previewConfigPath);
+  if (dryRun) command.push("--dry-run");
+  run("bun", command);
+  console.log(`\n✅ Preview ${dryRun ? "dry-run validated" : "deployed"}: ${lane.url}\n`);
 } finally {
   rmSync(path.dirname(previewConfigPath), { recursive: true, force: true });
 }
