@@ -1,6 +1,8 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { createRequire } from "node:module";
+import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +21,46 @@ const reusableWorkflowSha = "2a50e99fa1e28b78ac8186a6ec8b5f6c58ddf56b";
 
 function readRepoFile(path: string): string {
   return readFileSync(join(repoRoot, path), "utf8");
+}
+
+function extractWorkflowSmokeEval(workflow: string, label: string): string {
+  const match = workflow.match(/smoke_command: >\n((?: {8}.+\n?)+)/);
+  if (!match?.[1]) {
+    throw new Error(`Missing smoke_command block in ${label}`);
+  }
+  const command = match[1]
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join(" ");
+  const evalMatch = command.match(/^node --input-type=module --eval "(.+)"$/);
+  if (!evalMatch?.[1]) {
+    throw new Error(`Unexpected smoke_command format in ${label}: ${command}`);
+  }
+  return evalMatch[1];
+}
+
+function extractWaitForHttpScript(source: string): string {
+  const scriptMatch = source.match(
+    /function waitForHttp\([^)]*\): void \{\s*const script = `([\s\S]*?)`;/,
+  );
+  if (!scriptMatch?.[1]) {
+    throw new Error("Missing inline script in waitForHttp");
+  }
+  return scriptMatch[1];
+}
+
+function assertHardenedProbeSnippet(snippet: string): void {
+  const loopMatch = snippet.match(/for\s*\([^)]*\)\s*\{[\s\S]*\}/);
+  expect(loopMatch).not.toBeNull();
+  const loopBody = loopMatch![0];
+
+  expect(loopBody).toMatch(
+    /try\s*\{[\s\S]*AbortSignal\.timeout\(10_000\)[\s\S]*\}\s*catch\s*\{\s*\}/,
+  );
+  expect(loopBody).toMatch(/redirect:\s*['"]manual['"]/);
+  expect(loopBody).toMatch(/res\.status\s*>=\s*200\s*&&\s*res\.status\s*<\s*300/);
+  expect(loopBody).not.toContain("res.ok");
 }
 
 describe("ozby-dev deploy contract", () => {
@@ -291,5 +333,104 @@ describe("ozby-dev deploy contract", () => {
     expect(readme).toContain("preview-pr-<n>.ozby.dev");
     expect(readme).toContain("mandatory Cloudflare DNS preflight");
     expect(readme).toContain(".github/workflows/deploy-preview.yml");
+  });
+
+  it("hardens all inline HTTP smoke probes against redirects and hung sockets", async () => {
+    const previewWorkflow = readRepoFile(".github/workflows/deploy-preview.yml");
+    const releaseWorkflow = readRepoFile(".github/workflows/release.yml");
+    const productionDeploy = readRepoFile("infra/src/deploy/deploy-production.ts");
+
+    const previewEval = extractWorkflowSmokeEval(
+      previewWorkflow,
+      ".github/workflows/deploy-preview.yml",
+    );
+    const releaseEval = extractWorkflowSmokeEval(releaseWorkflow, ".github/workflows/release.yml");
+    const waitForHttpScript = extractWaitForHttpScript(productionDeploy);
+
+    assertHardenedProbeSnippet(previewEval);
+    assertHardenedProbeSnippet(releaseEval);
+    assertHardenedProbeSnippet(waitForHttpScript);
+
+    // Confirm existing URLs, user-agent headers, attempt counts, retry delays, and error messages.
+    expect(previewEval).toContain("const url='${{ needs.resolve.outputs.preview_url }}';");
+    expect(previewEval).toContain("'user-agent':'ozby-dev preview smoke'");
+    expect(previewEval).toContain("i<24");
+    expect(previewEval).toContain("setTimeout(r,5000)");
+    expect(previewEval).toContain("throw new Error('Timed out waiting for '+url)");
+
+    expect(releaseEval).toContain("const urls=['https://ozby.dev/health','https://ozby.dev/'];");
+    expect(releaseEval).toContain("'user-agent':'ozby-dev prod smoke'");
+    expect(releaseEval).toContain("url.endsWith('/health') ? 24 : 12");
+    expect(releaseEval).toContain("setTimeout(r,5000)");
+    expect(releaseEval).toContain("throw new Error('Timed out waiting for '+url)");
+
+    expect(waitForHttpScript).toContain('"user-agent": "ozby-dev deploy smoke"');
+    expect(productionDeploy).toContain("waitForHttp(`${PRODUCTION_URL}/health`, 24, 5);");
+    expect(productionDeploy).toContain("waitForHttp(`${PRODUCTION_URL}/`, 12, 5);");
+    expect(productionDeploy).toContain("throw new Error(`Timed out waiting for ${url}`);");
+
+    // Syntax-check the extracted workflow eval snippets to catch YAML/quoting defects.
+    for (const source of [previewEval, releaseEval]) {
+      const check = spawnSync("node", ["--input-type=module", "--check"], {
+        input: source,
+        encoding: "utf8",
+      });
+      expect({ status: check.status, stderr: check.stderr }).toEqual({ status: 0, stderr: "" });
+    }
+
+    // Exercise waitForHttp's inline probe script asynchronously so this event loop serves requests.
+    let hangHits = 0;
+    const server = createServer((req, res) => {
+      if (req.url === "/redirect") {
+        res.writeHead(302, { location: "/ok" });
+        res.end();
+        return;
+      }
+      if (req.url === "/hang") {
+        hangHits += 1;
+        return;
+      }
+      res.writeHead(200);
+      res.end("ok");
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      const { port } = server.address() as AddressInfo;
+      const runProbe = (
+        targetUrl: string,
+        opts: { attempts?: number; timeoutExpr?: string } = {},
+      ) => {
+        const rendered = waitForHttpScript
+          .replace("${JSON.stringify(url)}", JSON.stringify(targetUrl))
+          .replace("${attempts}", String(opts.attempts ?? 1))
+          .replace("${delaySeconds}", "0")
+          .replace(
+            "AbortSignal.timeout(10_000)",
+            opts.timeoutExpr ?? "AbortSignal.timeout(10_000)",
+          );
+        return new Promise<number | null>((resolve, reject) => {
+          const child = spawn("node", ["--input-type=module", "--eval", rendered], {
+            stdio: "ignore",
+          });
+          child.on("error", reject);
+          child.on("close", (code) => resolve(code));
+        });
+      };
+
+      expect(await runProbe(`http://127.0.0.1:${port}/ok`)).toBe(0);
+      expect(await runProbe(`http://127.0.0.1:${port}/redirect`)).toBe(1);
+      expect(
+        await runProbe(`http://127.0.0.1:${port}/hang`, {
+          attempts: 2,
+          timeoutExpr: "AbortSignal.timeout(200)",
+        }),
+      ).toBe(1);
+      expect(hangHits).toBe(2);
+    } finally {
+      server.closeAllConnections?.();
+      await new Promise<void>((resolve, reject) =>
+        server.close((err) => (err ? reject(err) : resolve())),
+      );
+    }
   });
 });

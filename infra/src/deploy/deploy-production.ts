@@ -71,8 +71,12 @@ const attempts = ${attempts};
 const delayMs = ${delaySeconds} * 1000;
 for (let i = 0; i < attempts; i += 1) {
   try {
-    const res = await fetch(url, { headers: { "user-agent": "ozby-dev deploy smoke" } });
-    if (res.ok) process.exit(0);
+    const res = await fetch(url, {
+      headers: { "user-agent": "ozby-dev deploy smoke" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.status >= 200 && res.status < 300) process.exit(0);
   } catch {}
   await new Promise((resolve) => setTimeout(resolve, delayMs));
 }

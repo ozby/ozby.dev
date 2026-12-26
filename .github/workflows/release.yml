@@ -72,7 +72,7 @@ jobs:
       deploy_command: bun infra/src/deploy/deploy-production.ts --release-version "${RELEASE_VERSION}" --skip-smoke
       smoke_command: >
         node --input-type=module --eval "const urls=['https://ozby.dev/health','https://ozby.dev/'];
-        const wait=async(url,attempts)=>{for(let i=0;i<attempts;i+=1){try{const res=await fetch(url,{headers:{'user-agent':'ozby-dev prod smoke'}}); if(res.ok) return;}catch{} await new Promise((r)=>setTimeout(r,5000));} throw new Error('Timed out waiting for '+url);};
+        const wait=async(url,attempts)=>{for(let i=0;i<attempts;i+=1){try{const res=await fetch(url,{headers:{'user-agent':'ozby-dev prod smoke'},redirect: 'manual',signal: AbortSignal.timeout(10_000)}); if(res.status >= 200 && res.status < 300) return;}catch{} await new Promise((r)=>setTimeout(r,5000));} throw new Error('Timed out waiting for '+url);};
         for (const url of urls) await wait(url, url.endsWith('/health') ? 24 : 12);"
       release_version: ${{ needs.gate.outputs.release_version }}
       secret_profile: production
