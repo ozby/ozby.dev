@@ -10,6 +10,7 @@
         "@stryker-mutator/core",
         "@stryker-mutator/typescript-checker",
         "@stryker-mutator/vitest-runner",
+        "tsx",
         "typescript",
         "vite",
         "vitest",
