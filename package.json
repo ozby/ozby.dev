@@ -15,6 +15,7 @@
       "@stryker-mutator/core": "^10.1.1",
       "@stryker-mutator/vitest-runner": "^10.1.1",
       "@stryker-mutator/typescript-checker": "^10.1.1",
+      "tsx": "^4.22.4",
       "typescript": "7.0.2",
       "vitest": "^5.1.2"
     }
@@ -63,6 +64,7 @@
     "@webpresso/app-config": "catalog:",
     "husky": "^9.1.7",
     "secretlint": "^9.3.4",
+    "tsx": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "^1.8.0",
     "vitest": "catalog:"
