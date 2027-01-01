@@ -10,12 +10,13 @@ describe("Home", () => {
   it("renders builder-first product, growth, and infrastructure positioning without shell cosplay or em-dashes", () => {
     const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Home)));
 
-    expect(html).toContain("Independent Builder · Product, Growth &amp; Infrastructure · Berlin");
+    const role = "Builder · Product, Growth &amp; Infrastructure";
+    const intro =
+      "Builder and problem solver first. Backend, Frontend, mobile, or infrastructure engineer when needed.";
+    expect(html).toContain(`<p class="hero-kicker">${role} · Berlin</p>`);
     expect(html).not.toContain('class="hero-meta"');
     expect(html).toContain("From Geocities in 1999 to Agent Harnesses in 2026");
-    expect(html).toContain(
-      "Builder and problem solver first. Frontend, mobile, or infrastructure engineer when needed.",
-    );
+    expect(html).toContain(intro);
     expect(html).toContain("taken products from first commit to production");
     expect(html).not.toContain("blank repo");
 
@@ -45,11 +46,11 @@ describe("Home", () => {
     expect(html).toContain("https://webpresso.ai");
     expect(html).not.toContain('class="project-name"><span class="only-dark">webpresso.ai</span>');
 
+    expect(html).toContain('<span class="career-role">Builder</span>');
     for (const company of [
       "ResearchGate",
       "Breakthrough Health",
       "Mymee · Head of Engineering",
-      "Independent Builder",
       "SevenSenders",
       "GetYourGuide",
     ]) {
@@ -57,13 +58,12 @@ describe("Home", () => {
     }
 
     const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+    expect(indexHtml).toContain(`<title>Özberk Erçin · ${role}</title>`);
+    expect(indexHtml).toContain(`content="Özberk Erçin · ${role}"`);
+    expect(indexHtml).toContain(`content="Özberk Erçin. ${intro}`);
     expect(indexHtml).toContain(
-      "<title>Özberk Erçin · Independent Builder · Product, Growth &amp; Infrastructure</title>",
+      `content="${intro} 0-to-1 products, growth, and infrastructure in Berlin."`,
     );
-    expect(indexHtml).toContain(
-      'content="Özberk Erçin · Independent Builder · Product, Growth &amp; Infrastructure"',
-    );
-    expect(indexHtml).toContain("0-to-1 products, growth, and infrastructure in Berlin.");
 
     expect(html).toContain("https://linkedin.com/in/ozberk-ercin/");
     expect(html).not.toContain("$ ls");

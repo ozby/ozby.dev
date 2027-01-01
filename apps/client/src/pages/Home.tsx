@@ -23,7 +23,7 @@ const focusAreas = [
 const experience = [
   {
     year: "2024–now",
-    role: "Independent Builder",
+    role: "Builder",
     note: "Building Webpresso and partnering with early-stage AI and climate-tech startups across 0-to-1 products, LLM workflows, Temporal orchestration, and hybrid Kubernetes platforms.",
     current: true,
   },
@@ -72,9 +72,7 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <p className="hero-kicker">
-          Independent Builder · Product, Growth &amp; Infrastructure · Berlin
-        </p>
+        <p className="hero-kicker">Builder · Product, Growth &amp; Infrastructure · Berlin</p>
         <h1 className="hero-title">
           <span className="only-light">
             Özberk
@@ -88,8 +86,8 @@ export function Home() {
         <p className="hero-tagline">From Geocities in 1999 to Agent Harnesses in 2026</p>
         <div className="hero-foot">
           <p className="hero-sub">
-            Builder and problem solver first. Frontend, mobile, or infrastructure engineer when
-            needed. Over 20+ years I have taken products from first commit to production, built
+            Builder and problem solver first. Backend, Frontend, mobile, or infrastructure engineer
+            when needed. Over 20+ years I have taken products from first commit to production, built
             growth and experimentation systems for 15M+ users, and owned whatever layer of the stack
             the problem called for.
           </p>
