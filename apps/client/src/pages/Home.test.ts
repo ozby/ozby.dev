@@ -12,12 +12,13 @@ describe("Home", () => {
 
     const role = "Builder · Product, Growth &amp; Infrastructure";
     const intro =
-      "Builder and problem solver first. Backend, Frontend, mobile, or infrastructure engineer when needed.";
+      "Builder and problem solver first. Backend, frontend, mobile, or infrastructure engineer when needed.";
     expect(html).toContain(`<p class="hero-kicker">${role} · Berlin</p>`);
     expect(html).not.toContain('class="hero-meta"');
     expect(html).toContain("From Geocities in 1999 to Agent Harnesses in 2026");
-    expect(html).toContain(intro);
-    expect(html).toContain("taken products from first commit to production");
+    expect(html).toContain(
+      `${intro} Over 20 years I have taken products from first commit to production`,
+    );
     expect(html).not.toContain("blank repo");
 
     expect(html).toContain("0-to-1 Product Engineering");
@@ -60,7 +61,7 @@ describe("Home", () => {
     const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
     expect(indexHtml).toContain(`<title>Özberk Erçin · ${role}</title>`);
     expect(indexHtml).toContain(`content="Özberk Erçin · ${role}"`);
-    expect(indexHtml).toContain(`content="Özberk Erçin. ${intro}`);
+    expect(indexHtml).toContain(`content="Özberk Erçin. ${intro} Over 20 years shipping`);
     expect(indexHtml).toContain(
       `content="${intro} 0-to-1 products, growth, and infrastructure in Berlin."`,
     );

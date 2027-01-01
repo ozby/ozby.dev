@@ -86,8 +86,8 @@ export function Home() {
         <p className="hero-tagline">From Geocities in 1999 to Agent Harnesses in 2026</p>
         <div className="hero-foot">
           <p className="hero-sub">
-            Builder and problem solver first. Backend, Frontend, mobile, or infrastructure engineer
-            when needed. Over 20+ years I have taken products from first commit to production, built
+            Builder and problem solver first. Backend, frontend, mobile, or infrastructure engineer
+            when needed. Over 20 years I have taken products from first commit to production, built
             growth and experimentation systems for 15M+ users, and owned whatever layer of the stack
             the problem called for.
           </p>
