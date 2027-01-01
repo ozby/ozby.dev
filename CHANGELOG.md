@@ -1,5 +1,11 @@
 # ozby-dev
 
+## 0.1.13
+
+### Patch Changes
+
+- 17b0641: Lowercase “frontend” and use “Over 20 years” in the homepage introduction and page descriptions.
+
 ## 0.1.12
 
 ### Patch Changes
