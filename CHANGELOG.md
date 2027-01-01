@@ -1,5 +1,11 @@
 # ozby-dev
 
+## 0.1.12
+
+### Patch Changes
+
+- b0dde5d: Use “Builder” for the current role and include backend engineering in the homepage introduction and link previews.
+
 ## 0.1.11
 
 ### Patch Changes
